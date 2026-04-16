@@ -1,0 +1,3169 @@
+<!DOCTYPE html>
+<html lang="uz">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>⚡ KarraJadval — Muhammadjon & Malika</title>
+		<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet" />
+		<style>
+			:root {
+				--mj-primary: #1a1a2e;
+				--mj-accent: #00d4ff;
+				--mj-gold: #ffd700;
+				--mj-red: #ff4757;
+				--mj-green: #2ed573;
+				--mj-purple: #7c3aed;
+				--mj-card: #16213e;
+				--mj-darker: #0f3460;
+				--ml-primary: #fff0f6;
+				--ml-accent: #ff69b4;
+				--ml-gold: #ffd700;
+				--ml-cream: #fffbf0;
+				--ml-purple: #9b59b6;
+				--ml-rose: #ff1493;
+				--ml-card: #fff5f9;
+				--ml-darker: #ffe4f0;
+				--shadow-mj: 0 8px 32px rgba(0, 212, 255, 0.2);
+				--shadow-ml: 0 8px 32px rgba(255, 105, 180, 0.25);
+				--r: 20px;
+			}
+			* {
+				box-sizing: border-box;
+				margin: 0;
+				padding: 0;
+				-webkit-tap-highlight-color: transparent;
+			}
+			body {
+				font-family: "Nunito", sans-serif;
+				min-height: 100vh;
+				overflow-x: hidden;
+				transition: background 0.5s;
+			}
+
+			/* SONIC LOGO SVG */
+			.sonic-logo {
+				display: inline-block;
+				vertical-align: middle;
+			}
+
+			/* PROFILE SELECT */
+			#profileSelect {
+				min-height: 100vh;
+				background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				justify-content: center;
+				padding: 30px 20px;
+			}
+			.ps-title {
+				font-family: "Fredoka One", cursive;
+				font-size: clamp(2rem, 7vw, 3.5rem);
+				color: #fff;
+				text-align: center;
+				margin-bottom: 4px;
+				text-shadow: 0 0 40px rgba(0, 212, 255, 0.5);
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				gap: 10px;
+			}
+			.ps-sub {
+				color: rgba(255, 255, 255, 0.6);
+				text-align: center;
+				font-weight: 700;
+				font-size: 1.1rem;
+				margin-bottom: 32px;
+			}
+			.profiles {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 30px;
+				justify-content: center;
+				max-width: 800px;
+			}
+			.profile-card {
+				width: clamp(250px, 40vw, 300px);
+				border-radius: 28px;
+				padding: 36px 28px;
+				text-align: center;
+				cursor: pointer;
+				transition: transform 0.3s, box-shadow 0.3s;
+				position: relative;
+				overflow: hidden;
+			}
+			.profile-card:hover {
+				transform: translateY(-10px) scale(1.02);
+			}
+			.pc-muhammadjon {
+				background: linear-gradient(145deg, #1a1a2e, #16213e, #0f3460);
+				border: 2px solid rgba(0, 212, 255, 0.3);
+				box-shadow: 0 0 40px rgba(0, 212, 255, 0.15), 0 20px 60px rgba(0, 0, 0, 0.5);
+			}
+			.pc-muhammadjon:hover {
+				box-shadow: 0 0 60px rgba(0, 212, 255, 0.4), 0 30px 80px rgba(0, 0, 0, 0.6);
+			}
+			.pc-malika {
+				background: linear-gradient(145deg, #fff0f6, #ffe4ef, #ffd6e8);
+				border: 2px solid rgba(255, 105, 180, 0.4);
+				box-shadow: 0 0 40px rgba(255, 105, 180, 0.2), 0 20px 60px rgba(255, 105, 180, 0.15);
+			}
+			.pc-malika:hover {
+				box-shadow: 0 0 60px rgba(255, 105, 180, 0.5), 0 30px 80px rgba(255, 105, 180, 0.25);
+			}
+			.pc-avatar {
+				font-size: clamp(4rem, 12vw, 5rem);
+				margin-bottom: 10px;
+				display: block;
+				animation: float 3s ease-in-out infinite;
+				position: relative;
+			}
+			.pc-avatar img {
+				width: 80px;
+				height: 80px;
+				border-radius: 50%;
+				object-fit: cover;
+				border: 3px solid rgba(255, 255, 255, 0.4);
+			}
+			.pc-avatar-placeholder {
+				font-size: clamp(3.5rem, 10vw, 5rem);
+			}
+			.pc-muhammadjon .pc-avatar {
+				animation-delay: 0s;
+			}
+			.pc-malika .pc-avatar {
+				animation-delay: 1.5s;
+			}
+			@keyframes float {
+				0%,
+				100% {
+					transform: translateY(0);
+				}
+				50% {
+					transform: translateY(-10px);
+				}
+			}
+			.pc-name {
+				font-family: "Fredoka One", cursive;
+				font-size: 1.8rem;
+				margin-bottom: 8px;
+			}
+			.pc-muhammadjon .pc-name {
+				color: var(--mj-accent);
+				text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+			}
+			.pc-malika .pc-name {
+				color: var(--ml-rose);
+				text-shadow: 0 0 20px rgba(255, 20, 147, 0.3);
+			}
+			.pc-desc {
+				font-size: 0.9rem;
+				font-weight: 700;
+				opacity: 0.75;
+				margin-bottom: 12px;
+			}
+			.pc-muhammadjon .pc-desc {
+				color: rgba(255, 255, 255, 0.7);
+			}
+			.pc-malika .pc-desc {
+				color: #c2185b;
+			}
+			.pc-score {
+				font-family: "Fredoka One", cursive;
+				font-size: 1.1rem;
+				padding: 8px 20px;
+				border-radius: 50px;
+				display: inline-block;
+				margin-bottom: 12px;
+			}
+			.pc-muhammadjon .pc-score {
+				background: rgba(0, 212, 255, 0.15);
+				color: var(--mj-accent);
+				border: 1px solid rgba(0, 212, 255, 0.3);
+			}
+			.pc-malika .pc-score {
+				background: rgba(255, 105, 180, 0.15);
+				color: var(--ml-rose);
+				border: 1px solid rgba(255, 105, 180, 0.3);
+			}
+			.upload-photo-btn {
+				padding: 6px 18px;
+				border-radius: 50px;
+				font-size: 0.8rem;
+				font-weight: 800;
+				cursor: pointer;
+				border: none;
+				margin-top: 4px;
+				transition: all 0.2s;
+			}
+			.pc-muhammadjon .upload-photo-btn {
+				background: rgba(0, 212, 255, 0.15);
+				color: var(--mj-accent);
+				border: 1px solid rgba(0, 212, 255, 0.3);
+			}
+			.pc-malika .upload-photo-btn {
+				background: rgba(255, 105, 180, 0.15);
+				color: var(--ml-rose);
+				border: 1px solid rgba(255, 105, 180, 0.3);
+			}
+			.upload-photo-btn:hover {
+				transform: scale(1.05);
+			}
+
+			/* PARTICLES */
+			.particles {
+				position: fixed;
+				inset: 0;
+				pointer-events: none;
+				z-index: 0;
+				overflow: hidden;
+			}
+			.particle {
+				position: absolute;
+				border-radius: 50%;
+				animation: particleFloat linear infinite;
+			}
+			@keyframes particleFloat {
+				0% {
+					transform: translateY(100vh) rotate(0);
+					opacity: 0;
+				}
+				10% {
+					opacity: 1;
+				}
+				90% {
+					opacity: 1;
+				}
+				100% {
+					transform: translateY(-100px) rotate(360deg);
+					opacity: 0;
+				}
+			}
+
+			/* APP */
+			#app {
+				display: none;
+				min-height: 100vh;
+			}
+
+			/* NAV */
+			.nav {
+				position: sticky;
+				top: 0;
+				z-index: 100;
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				padding: 10px 16px;
+				backdrop-filter: blur(20px);
+				border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+			}
+			.mj-nav {
+				background: rgba(15, 52, 96, 0.95);
+				border-bottom-color: rgba(0, 212, 255, 0.2);
+			}
+			.ml-nav {
+				background: rgba(255, 230, 241, 0.95);
+				border-bottom-color: rgba(255, 105, 180, 0.3);
+			}
+			.nav-logo {
+				font-family: "Fredoka One", cursive;
+				font-size: 1.2rem;
+				cursor: pointer;
+				display: flex;
+				align-items: center;
+				gap: 6px;
+			}
+			.mj-nav .nav-logo {
+				color: var(--mj-accent);
+			}
+			.ml-nav .nav-logo {
+				color: var(--ml-rose);
+			}
+			.nav-right {
+				display: flex;
+				align-items: center;
+				gap: 8px;
+				flex-wrap: wrap;
+			}
+			.nav-stars {
+				font-family: "Fredoka One", cursive;
+				font-size: 1.1rem;
+				display: flex;
+				align-items: center;
+				gap: 4px;
+			}
+			.mj-nav .nav-stars {
+				color: var(--mj-gold);
+			}
+			.ml-nav .nav-stars {
+				color: var(--ml-gold);
+			}
+			.rival-score {
+				font-size: 0.8rem;
+				font-weight: 800;
+				padding: 4px 10px;
+				border-radius: 50px;
+				opacity: 0.8;
+			}
+			.mj-nav .rival-score {
+				background: rgba(255, 105, 180, 0.15);
+				color: #ff69b4;
+			}
+			.ml-nav .rival-score {
+				background: rgba(0, 212, 255, 0.15);
+				color: #00d4ff;
+			}
+			.nav-home-btn,
+			.switch-user-btn {
+				padding: 5px 12px;
+				border: none;
+				border-radius: 50px;
+				font-weight: 800;
+				cursor: pointer;
+				font-size: 0.8rem;
+				transition: all 0.2s;
+			}
+			.mj-nav .nav-home-btn {
+				background: rgba(0, 212, 255, 0.2);
+				color: var(--mj-accent);
+				border: 1px solid rgba(0, 212, 255, 0.3);
+			}
+			.ml-nav .nav-home-btn {
+				background: rgba(255, 105, 180, 0.2);
+				color: var(--ml-rose);
+				border: 1px solid rgba(255, 105, 180, 0.3);
+			}
+			.switch-user-btn {
+				background: rgba(255, 255, 255, 0.15);
+			}
+			.mj-nav .switch-user-btn {
+				color: rgba(255, 255, 255, 0.7);
+			}
+			.ml-nav .switch-user-btn {
+				color: rgba(100, 0, 50, 0.7);
+			}
+			.nav-home-btn:hover,
+			.switch-user-btn:hover {
+				transform: scale(1.05);
+			}
+
+			/* NAV AVATAR */
+			.nav-avatar {
+				width: 28px;
+				height: 28px;
+				border-radius: 50%;
+				object-fit: cover;
+				border: 2px solid currentColor;
+			}
+
+			/* SCREENS */
+			.screen {
+				display: none;
+				padding: 20px 16px;
+				min-height: calc(100vh - 70px);
+				flex-direction: column;
+				align-items: center;
+			}
+			.screen.active {
+				display: flex;
+			}
+
+			/* HOME */
+			.home-hero {
+				text-align: center;
+				margin: 10px 0 24px;
+			}
+			.home-hero h1 {
+				font-family: "Fredoka One", cursive;
+				font-size: clamp(1.8rem, 6vw, 3rem);
+				line-height: 1.2;
+				margin-bottom: 10px;
+			}
+			.mj-theme .home-hero h1 {
+				color: #fff;
+				text-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+			}
+			.ml-theme .home-hero h1 {
+				color: #c2185b;
+			}
+			.home-hero p {
+				font-size: 1rem;
+				font-weight: 700;
+			}
+			.mj-theme .home-hero p {
+				color: rgba(255, 255, 255, 0.6);
+			}
+			.ml-theme .home-hero p {
+				color: #c2185b;
+				opacity: 0.8;
+			}
+
+			/* CHAR DISPLAY */
+			.char-display {
+				width: 100%;
+				max-width: 500px;
+				border-radius: 24px;
+				padding: 20px;
+				margin-bottom: 24px;
+				display: flex;
+				align-items: center;
+				gap: 16px;
+				position: relative;
+				overflow: hidden;
+				cursor: pointer;
+				transition: transform 0.2s;
+			}
+			.char-display:hover {
+				transform: scale(1.02);
+			}
+			.mj-theme .char-display {
+				background: linear-gradient(135deg, #1a1a2e, #16213e);
+				border: 1px solid rgba(0, 212, 255, 0.3);
+				box-shadow: 0 4px 20px rgba(0, 212, 255, 0.15);
+			}
+			.ml-theme .char-display {
+				background: linear-gradient(135deg, #fff0f6, #ffe4ef);
+				border: 1px solid rgba(255, 105, 180, 0.3);
+				box-shadow: 0 4px 20px rgba(255, 105, 180, 0.15);
+			}
+			.char-emoji {
+				font-size: clamp(3rem, 10vw, 5rem);
+				animation: bounce 2s infinite;
+			}
+			.char-emoji img {
+				width: 70px;
+				height: 70px;
+				border-radius: 50%;
+				object-fit: cover;
+				border: 3px solid rgba(255, 255, 255, 0.4);
+				animation: bounce 2s infinite;
+			}
+			@keyframes bounce {
+				0%,
+				100% {
+					transform: translateY(0) rotate(0);
+				}
+				40% {
+					transform: translateY(-12px) rotate(-5deg);
+				}
+				60% {
+					transform: translateY(-8px) rotate(3deg);
+				}
+			}
+			.char-info h3 {
+				font-family: "Fredoka One", cursive;
+				font-size: 1.4rem;
+				margin-bottom: 4px;
+			}
+			.mj-theme .char-info h3 {
+				color: var(--mj-accent);
+			}
+			.ml-theme .char-info h3 {
+				color: var(--ml-rose);
+			}
+			.char-info p {
+				font-size: 0.85rem;
+				font-weight: 700;
+			}
+			.mj-theme .char-info p {
+				color: rgba(255, 255, 255, 0.6);
+			}
+			.ml-theme .char-info p {
+				color: #c2185b;
+				opacity: 0.7;
+			}
+			.char-speak-btn {
+				margin-left: auto;
+				padding: 10px 18px;
+				border: none;
+				border-radius: 50px;
+				font-family: "Nunito", sans-serif;
+				font-weight: 800;
+				font-size: 0.85rem;
+				cursor: pointer;
+				flex-shrink: 0;
+				transition: all 0.2s;
+			}
+			.mj-theme .char-speak-btn {
+				background: var(--mj-accent);
+				color: #000;
+			}
+			.ml-theme .char-speak-btn {
+				background: var(--ml-rose);
+				color: #fff;
+			}
+			.char-speak-btn:hover {
+				transform: scale(1.1);
+			}
+
+			/* MODES GRID */
+			.modes-grid {
+				display: grid;
+				grid-template-columns: repeat(2, 1fr);
+				gap: 14px;
+				width: 100%;
+				max-width: 500px;
+				margin-bottom: 20px;
+			}
+			.mode-card {
+				border-radius: 20px;
+				padding: 20px 14px;
+				text-align: center;
+				cursor: pointer;
+				transition: transform 0.2s, box-shadow 0.2s;
+				border: 2px solid transparent;
+				position: relative;
+				overflow: hidden;
+			}
+			.mode-card:hover {
+				transform: translateY(-6px) scale(1.02);
+			}
+			.mj-theme .mode-card {
+				background: linear-gradient(145deg, #16213e, #1a1a2e);
+				border-color: rgba(0, 212, 255, 0.2);
+				box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+			}
+			.ml-theme .mode-card {
+				background: var(--ml-card);
+				border-color: rgba(255, 105, 180, 0.25);
+				box-shadow: 0 4px 16px rgba(255, 105, 180, 0.1);
+			}
+			.mj-theme .mode-card:hover {
+				box-shadow: 0 12px 32px rgba(0, 212, 255, 0.25);
+				border-color: rgba(0, 212, 255, 0.5);
+			}
+			.ml-theme .mode-card:hover {
+				box-shadow: 0 12px 32px rgba(255, 105, 180, 0.3);
+				border-color: rgba(255, 105, 180, 0.5);
+			}
+			.mode-icon {
+				font-size: clamp(2rem, 6vw, 2.8rem);
+				display: block;
+				margin-bottom: 10px;
+			}
+			.mode-card h3 {
+				font-family: "Fredoka One", cursive;
+				font-size: 1.1rem;
+				margin-bottom: 4px;
+			}
+			.mj-theme .mode-card h3 {
+				color: #fff;
+			}
+			.ml-theme .mode-card h3 {
+				color: #c2185b;
+			}
+			.mode-card p {
+				font-size: 0.78rem;
+				font-weight: 700;
+			}
+			.mj-theme .mode-card p {
+				color: rgba(255, 255, 255, 0.4);
+			}
+			.ml-theme .mode-card p {
+				color: rgba(194, 24, 91, 0.5);
+			}
+
+			/* STATS BAR */
+			.stats-bar {
+				width: 100%;
+				max-width: 500px;
+				border-radius: 16px;
+				padding: 14px 18px;
+				display: flex;
+				justify-content: space-around;
+				align-items: center;
+				margin-bottom: 16px;
+			}
+			.mj-theme .stats-bar {
+				background: rgba(0, 212, 255, 0.07);
+				border: 1px solid rgba(0, 212, 255, 0.15);
+			}
+			.ml-theme .stats-bar {
+				background: rgba(255, 105, 180, 0.07);
+				border: 1px solid rgba(255, 105, 180, 0.2);
+			}
+			.stat-item {
+				text-align: center;
+			}
+			.stat-val {
+				font-family: "Fredoka One", cursive;
+				font-size: 1.5rem;
+				display: block;
+			}
+			.mj-theme .stat-val {
+				color: var(--mj-accent);
+			}
+			.ml-theme .stat-val {
+				color: var(--ml-rose);
+			}
+			.stat-label {
+				font-size: 0.72rem;
+				font-weight: 800;
+				opacity: 0.6;
+			}
+			.mj-theme .stat-label {
+				color: #fff;
+			}
+			.ml-theme .stat-label {
+				color: #c2185b;
+			}
+
+			/* PAGE TITLE */
+			.page-title {
+				font-family: "Fredoka One", cursive;
+				font-size: clamp(1.6rem, 5vw, 2.5rem);
+				text-align: center;
+				margin-bottom: 6px;
+			}
+			.mj-theme .page-title {
+				color: #fff;
+			}
+			.ml-theme .page-title {
+				color: #c2185b;
+			}
+			.page-sub {
+				font-size: 0.9rem;
+				font-weight: 700;
+				text-align: center;
+				margin-bottom: 24px;
+			}
+			.mj-theme .page-sub {
+				color: rgba(255, 255, 255, 0.5);
+			}
+			.ml-theme .page-sub {
+				color: rgba(194, 24, 91, 0.6);
+			}
+
+			/* NUM GRID */
+			.num-grid {
+				display: grid;
+				grid-template-columns: repeat(5, 1fr);
+				gap: 12px;
+				max-width: 420px;
+				width: 100%;
+				margin: 0 auto 24px;
+			}
+			.num-btn {
+				aspect-ratio: 1;
+				border: none;
+				border-radius: 16px;
+				font-family: "Fredoka One", cursive;
+				font-size: clamp(1.3rem, 5vw, 1.8rem);
+				cursor: pointer;
+				transition: transform 0.15s, box-shadow 0.15s;
+				color: #fff;
+				position: relative;
+				overflow: hidden;
+			}
+			.num-btn:hover {
+				transform: scale(1.12) rotate(-3deg);
+			}
+			.num-btn:nth-child(1) {
+				background: linear-gradient(135deg, #ff6b6b, #ee3355);
+			}
+			.num-btn:nth-child(2) {
+				background: linear-gradient(135deg, #cc5de8, #9f44cc);
+			}
+			.num-btn:nth-child(3) {
+				background: linear-gradient(135deg, #4d96ff, #2563eb);
+			}
+			.num-btn:nth-child(4) {
+				background: linear-gradient(135deg, #6bcb77, #20a052);
+			}
+			.num-btn:nth-child(5) {
+				background: linear-gradient(135deg, #ff922b, #e67000);
+			}
+			.num-btn:nth-child(6) {
+				background: linear-gradient(135deg, #f783ac, #e0437a);
+			}
+			.num-btn:nth-child(7) {
+				background: linear-gradient(135deg, #20c997, #0a9e72);
+			}
+			.num-btn:nth-child(8) {
+				background: linear-gradient(135deg, #74c0fc, #3b9de8);
+			}
+			.num-btn:nth-child(9) {
+				background: linear-gradient(135deg, #94d82d, #5a9e00);
+			}
+			.num-btn:nth-child(10) {
+				background: linear-gradient(135deg, #ffd93d, #f0a500);
+				color: #2d1b00;
+			}
+
+			/* LEARN */
+			.learn-header {
+				display: flex;
+				align-items: center;
+				gap: 14px;
+				width: 100%;
+				max-width: 520px;
+				margin-bottom: 20px;
+			}
+			.big-num {
+				font-family: "Fredoka One", cursive;
+				font-size: 3rem;
+				width: 76px;
+				height: 76px;
+				border-radius: 18px;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				color: #fff;
+				flex-shrink: 0;
+			}
+			.learn-title-area h2 {
+				font-family: "Fredoka One", cursive;
+				font-size: 1.5rem;
+			}
+			.mj-theme .learn-title-area h2 {
+				color: #fff;
+			}
+			.ml-theme .learn-title-area h2 {
+				color: #c2185b;
+			}
+			.learn-title-area p {
+				font-size: 0.85rem;
+				font-weight: 700;
+			}
+			.mj-theme .learn-title-area p {
+				color: rgba(255, 255, 255, 0.5);
+			}
+			.ml-theme .learn-title-area p {
+				color: rgba(194, 24, 91, 0.6);
+			}
+			.table-grid {
+				display: grid;
+				grid-template-columns: repeat(2, 1fr);
+				gap: 10px;
+				width: 100%;
+				max-width: 520px;
+			}
+			.tc {
+				border-radius: 16px;
+				padding: 12px 16px;
+				display: flex;
+				align-items: center;
+				gap: 12px;
+				cursor: pointer;
+				transition: transform 0.15s;
+				border-left: 5px solid;
+			}
+			.tc:hover {
+				transform: scale(1.02) translateX(4px);
+			}
+			.mj-theme .tc {
+				background: linear-gradient(135deg, #16213e, #1a1a2e);
+				border-color: var(--mj-accent);
+			}
+			.ml-theme .tc {
+				background: linear-gradient(135deg, #fff0f6, #ffe4ef);
+				border-color: var(--ml-rose);
+			}
+			.tc.square-cell {
+				background: linear-gradient(135deg, #0d4f2e, #1a6b3a) !important;
+			}
+			.ml-theme .tc.square-cell {
+				background: linear-gradient(135deg, #fff9e6, #fff3cc) !important;
+				border-color: #ffd93d !important;
+			}
+			.tc-eq {
+				font-size: 1rem;
+				font-weight: 800;
+				flex: 1;
+			}
+			.mj-theme .tc-eq {
+				color: rgba(255, 255, 255, 0.85);
+			}
+			.ml-theme .tc-eq {
+				color: #c2185b;
+			}
+			.tc-ans {
+				font-family: "Fredoka One", cursive;
+				font-size: 1.4rem;
+				color: #fff;
+				width: 46px;
+				height: 46px;
+				border-radius: 12px;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				flex-shrink: 0;
+			}
+			.tc-star {
+				font-size: 1rem;
+				flex-shrink: 0;
+				display: none;
+			}
+			.tc.square-cell .tc-star {
+				display: block;
+			}
+			.visual-strip {
+				width: 100%;
+				max-width: 520px;
+				border-radius: 16px;
+				padding: 16px;
+				margin-top: 14px;
+				text-align: center;
+				font-size: 1.2rem;
+				letter-spacing: 2px;
+				min-height: 60px;
+				word-break: break-all;
+				line-height: 1.8;
+			}
+			.mj-theme .visual-strip {
+				background: rgba(0, 212, 255, 0.07);
+				border: 1px dashed rgba(0, 212, 255, 0.3);
+				color: var(--mj-accent);
+			}
+			.ml-theme .visual-strip {
+				background: rgba(255, 105, 180, 0.07);
+				border: 1px dashed rgba(255, 105, 180, 0.3);
+				color: var(--ml-rose);
+			}
+			.example-strip {
+				width: 100%;
+				max-width: 520px;
+				border-radius: 14px;
+				padding: 14px 18px;
+				margin-top: 10px;
+				font-size: 0.9rem;
+				font-weight: 700;
+				text-align: center;
+			}
+			.mj-theme .example-strip {
+				background: rgba(255, 215, 0, 0.08);
+				border: 2px dashed rgba(255, 215, 0, 0.3);
+				color: rgba(255, 215, 0, 0.9);
+			}
+			.ml-theme .example-strip {
+				background: rgba(255, 215, 0, 0.1);
+				border: 2px dashed #ffd93d;
+				color: #8a5800;
+			}
+
+			/* QUIZ */
+			.quiz-top {
+				width: 100%;
+				max-width: 520px;
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				margin-bottom: 16px;
+				gap: 12px;
+			}
+			.q-prog-bar {
+				flex: 1;
+				height: 12px;
+				border-radius: 99px;
+				overflow: hidden;
+			}
+			.mj-theme .q-prog-bar {
+				background: rgba(255, 255, 255, 0.1);
+			}
+			.ml-theme .q-prog-bar {
+				background: rgba(255, 105, 180, 0.15);
+			}
+			.q-prog-fill {
+				height: 100%;
+				border-radius: 99px;
+				transition: width 0.4s;
+			}
+			.mj-theme .q-prog-fill {
+				background: linear-gradient(90deg, #00d4ff, #7c3aed);
+			}
+			.ml-theme .q-prog-fill {
+				background: linear-gradient(90deg, #ff69b4, #ff1493);
+			}
+			.q-count-label {
+				font-weight: 800;
+				font-size: 0.85rem;
+				white-space: nowrap;
+			}
+			.mj-theme .q-count-label {
+				color: rgba(255, 255, 255, 0.7);
+			}
+			.ml-theme .q-count-label {
+				color: rgba(194, 24, 91, 0.7);
+			}
+			.question-card {
+				border-radius: 24px;
+				padding: 28px 24px;
+				width: 100%;
+				max-width: 520px;
+				text-align: center;
+				margin-bottom: 20px;
+				position: relative;
+				overflow: hidden;
+			}
+			.mj-theme .question-card {
+				background: linear-gradient(145deg, #16213e, #0f3460);
+				border: 1px solid rgba(0, 212, 255, 0.2);
+				box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+			}
+			.ml-theme .question-card {
+				background: linear-gradient(145deg, #fff0f6, #ffe4ef);
+				border: 1px solid rgba(255, 105, 180, 0.25);
+				box-shadow: 0 8px 32px rgba(255, 105, 180, 0.15);
+			}
+			.q-label {
+				font-size: 0.8rem;
+				font-weight: 800;
+				text-transform: uppercase;
+				letter-spacing: 1.5px;
+				margin-bottom: 12px;
+			}
+			.mj-theme .q-label {
+				color: rgba(0, 212, 255, 0.7);
+			}
+			.ml-theme .q-label {
+				color: rgba(194, 24, 91, 0.6);
+			}
+			.q-text {
+				font-family: "Fredoka One", cursive;
+				font-size: clamp(2rem, 8vw, 3.5rem);
+				line-height: 1.2;
+			}
+			.mj-theme .q-text {
+				color: #fff;
+			}
+			.ml-theme .q-text {
+				color: #c2185b;
+			}
+			.q-blank {
+				display: inline-block;
+				min-width: 80px;
+				height: 56px;
+				border-radius: 12px;
+				vertical-align: middle;
+			}
+			.mj-theme .q-blank {
+				background: rgba(0, 212, 255, 0.1);
+				border-bottom: 4px solid var(--mj-accent);
+			}
+			.ml-theme .q-blank {
+				background: rgba(255, 105, 180, 0.1);
+				border-bottom: 4px solid var(--ml-rose);
+			}
+			.q-visual {
+				font-size: 1.4rem;
+				letter-spacing: 3px;
+				margin-top: 8px;
+				word-break: break-all;
+				line-height: 1.6;
+				min-height: 40px;
+			}
+			.mj-theme .q-visual {
+				color: rgba(255, 255, 255, 0.5);
+			}
+			.ml-theme .q-visual {
+				color: rgba(194, 24, 91, 0.4);
+			}
+			.options {
+				display: grid;
+				grid-template-columns: repeat(2, 1fr);
+				gap: 12px;
+				width: 100%;
+				max-width: 520px;
+			}
+			.opt-btn {
+				border: 3px solid;
+				border-radius: 18px;
+				padding: 16px;
+				font-family: "Fredoka One", cursive;
+				font-size: 1.6rem;
+				cursor: pointer;
+				transition: all 0.15s;
+			}
+			.mj-theme .opt-btn {
+				background: linear-gradient(145deg, #16213e, #1a1a2e);
+				border-color: rgba(0, 212, 255, 0.2);
+				color: #fff;
+			}
+			.ml-theme .opt-btn {
+				background: var(--ml-card);
+				border-color: rgba(255, 105, 180, 0.25);
+				color: #c2185b;
+			}
+			.opt-btn:hover:not(:disabled) {
+				transform: scale(1.05);
+			}
+			.mj-theme .opt-btn:hover:not(:disabled) {
+				border-color: var(--mj-accent);
+				background: rgba(0, 212, 255, 0.1);
+			}
+			.ml-theme .opt-btn:hover:not(:disabled) {
+				border-color: var(--ml-rose);
+				background: rgba(255, 105, 180, 0.1);
+			}
+			.opt-btn.correct {
+				background: linear-gradient(135deg, #6bcb77, #20a052) !important;
+				color: #fff !important;
+				border-color: #6bcb77 !important;
+				transform: scale(1.08) !important;
+			}
+			.opt-btn.wrong {
+				background: linear-gradient(135deg, #ff6b6b, #ee3355) !important;
+				color: #fff !important;
+				border-color: #ff6b6b !important;
+				animation: shake 0.4s;
+			}
+			@keyframes shake {
+				0%,
+				100% {
+					transform: translateX(0);
+				}
+				25% {
+					transform: translateX(-8px);
+				}
+				75% {
+					transform: translateX(8px);
+				}
+			}
+
+			/* FILL */
+			.fill-card {
+				border-radius: 24px;
+				padding: 28px 24px;
+				width: 100%;
+				max-width: 520px;
+				text-align: center;
+				margin-bottom: 20px;
+			}
+			.mj-theme .fill-card {
+				background: linear-gradient(145deg, #16213e, #1a1a2e);
+				border: 1px solid rgba(0, 212, 255, 0.2);
+			}
+			.ml-theme .fill-card {
+				background: linear-gradient(145deg, #fff0f6, #ffe4ef);
+				border: 1px solid rgba(255, 105, 180, 0.25);
+			}
+			.fill-eq {
+				font-family: "Fredoka One", cursive;
+				font-size: clamp(1.8rem, 6vw, 3rem);
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				gap: 12px;
+				flex-wrap: wrap;
+			}
+			.mj-theme .fill-eq {
+				color: #fff;
+			}
+			.ml-theme .fill-eq {
+				color: #c2185b;
+			}
+			.fill-input {
+				font-family: "Fredoka One", cursive;
+				font-size: clamp(1.6rem, 5vw, 2.5rem);
+				width: 100px;
+				text-align: center;
+				border-radius: 14px;
+				outline: none;
+				padding: 8px;
+			}
+			.mj-theme .fill-input {
+				border: 3px solid rgba(0, 212, 255, 0.4);
+				background: rgba(0, 212, 255, 0.07);
+				color: #fff;
+			}
+			.ml-theme .fill-input {
+				border: 3px solid rgba(255, 105, 180, 0.4);
+				background: rgba(255, 105, 180, 0.07);
+				color: #c2185b;
+			}
+			.mj-theme .fill-input:focus {
+				border-color: var(--mj-accent);
+			}
+			.ml-theme .fill-input:focus {
+				border-color: var(--ml-rose);
+			}
+
+			/* MATCH */
+			.match-grid {
+				display: grid;
+				grid-template-columns: repeat(4, 1fr);
+				gap: 10px;
+				width: 100%;
+				max-width: 520px;
+			}
+			.match-card {
+				border-radius: 14px;
+				padding: 14px 6px;
+				text-align: center;
+				cursor: pointer;
+				font-family: "Fredoka One", cursive;
+				font-size: 1rem;
+				transition: all 0.15s;
+				min-height: 58px;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+			}
+			.mj-theme .match-card {
+				background: linear-gradient(145deg, #16213e, #1a1a2e);
+				border: 2px solid rgba(0, 212, 255, 0.2);
+				color: #fff;
+			}
+			.ml-theme .match-card {
+				background: var(--ml-card);
+				border: 2px solid rgba(255, 105, 180, 0.2);
+				color: #c2185b;
+			}
+			.match-card.selected {
+				transform: scale(1.05);
+			}
+			.mj-theme .match-card.selected {
+				border-color: var(--mj-accent);
+				background: rgba(0, 212, 255, 0.15);
+			}
+			.ml-theme .match-card.selected {
+				border-color: var(--ml-rose);
+				background: rgba(255, 105, 180, 0.1);
+			}
+			.match-card.matched {
+				background: linear-gradient(135deg, #6bcb77, #20a052);
+				color: #fff;
+				border-color: #6bcb77;
+				cursor: default;
+			}
+			.match-card.wrong-flash {
+				background: linear-gradient(135deg, #ff6b6b, #ee3355);
+				color: #fff;
+				border-color: #ff6b6b;
+			}
+
+			/* SPEED */
+			.speed-display {
+				border-radius: 24px;
+				padding: 24px;
+				width: 100%;
+				max-width: 520px;
+				text-align: center;
+				margin-bottom: 16px;
+			}
+			.mj-theme .speed-display {
+				background: linear-gradient(145deg, #16213e, #0f3460);
+				border: 1px solid rgba(0, 212, 255, 0.2);
+			}
+			.ml-theme .speed-display {
+				background: linear-gradient(145deg, #fff0f6, #ffe4ef);
+				border: 1px solid rgba(255, 105, 180, 0.25);
+			}
+			.speed-timer {
+				font-family: "Fredoka One", cursive;
+				font-size: 3rem;
+				margin-bottom: 8px;
+			}
+			.mj-theme .speed-timer {
+				color: var(--mj-accent);
+			}
+			.ml-theme .speed-timer {
+				color: var(--ml-rose);
+			}
+			.speed-timer.warning {
+				color: #ff6b6b !important;
+				animation: timerPulse 0.5s infinite alternate;
+			}
+			@keyframes timerPulse {
+				from {
+					transform: scale(1);
+				}
+				to {
+					transform: scale(1.15);
+				}
+			}
+			.speed-eq {
+				font-family: "Fredoka One", cursive;
+				font-size: clamp(2.5rem, 8vw, 4rem);
+			}
+			.mj-theme .speed-eq {
+				color: #fff;
+			}
+			.ml-theme .speed-eq {
+				color: #c2185b;
+			}
+			.speed-choices {
+				display: grid;
+				grid-template-columns: repeat(3, 1fr);
+				gap: 10px;
+				width: 100%;
+				max-width: 520px;
+			}
+			.spd-btn {
+				border: none;
+				border-radius: 16px;
+				padding: 16px;
+				font-family: "Fredoka One", cursive;
+				font-size: 1.4rem;
+				color: #fff;
+				cursor: pointer;
+				transition: transform 0.1s;
+			}
+			.spd-btn:hover {
+				transform: scale(1.08);
+			}
+			.spd-btn:nth-child(1) {
+				background: linear-gradient(135deg, #ff6b6b, #ee3355);
+			}
+			.spd-btn:nth-child(2) {
+				background: linear-gradient(135deg, #4d96ff, #2563eb);
+			}
+			.spd-btn:nth-child(3) {
+				background: linear-gradient(135deg, #ffd93d, #f0a500);
+				color: #2d1b00;
+			}
+
+			/* MEMORY */
+			.memory-grid {
+				display: grid;
+				grid-template-columns: repeat(4, 1fr);
+				gap: 8px;
+				width: 100%;
+				max-width: 480px;
+			}
+			.mem-card {
+				aspect-ratio: 1;
+				border-radius: 12px;
+				cursor: pointer;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				font-family: "Fredoka One", cursive;
+				font-size: 1rem;
+				transition: transform 0.3s;
+				transform-style: preserve-3d;
+				position: relative;
+				min-height: 65px;
+			}
+			.mem-card-inner {
+				position: absolute;
+				inset: 0;
+				border-radius: 12px;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				transition: opacity 0.2s;
+			}
+			.mem-back {
+				font-size: 1.8rem;
+			}
+			.mj-theme .mem-back-face {
+				background: linear-gradient(135deg, #16213e, #0f3460);
+				border: 2px solid rgba(0, 212, 255, 0.3);
+			}
+			.ml-theme .mem-back-face {
+				background: linear-gradient(135deg, #fff0f6, #ffd6e8);
+				border: 2px solid rgba(255, 105, 180, 0.3);
+			}
+			.mj-theme .mem-front-face {
+				background: linear-gradient(135deg, #1a3060, #0d2550);
+			}
+			.ml-theme .mem-front-face {
+				background: linear-gradient(135deg, #fff9f0, #fff0f6);
+			}
+			.mem-card.flipped .mem-back-face {
+				display: none;
+			}
+			.mem-card .mem-front-face {
+				display: none;
+			}
+			.mem-card.flipped .mem-front-face {
+				display: flex;
+			}
+			.mem-card.matched {
+				opacity: 0.6;
+				cursor: default;
+			}
+			.mem-card.matched .mem-front-face {
+				background: linear-gradient(135deg, #1a5c2a, #0d4020) !important;
+				border-color: #6bcb77 !important;
+			}
+			.ml-theme .mem-card.matched .mem-front-face {
+				background: linear-gradient(135deg, #fff9e6, #fff3cc) !important;
+				border-color: #ffd93d !important;
+			}
+			.mem-front-text {
+				font-size: 0.85rem;
+				text-align: center;
+				padding: 4px;
+			}
+			.mj-theme .mem-front-text {
+				color: #fff;
+			}
+			.ml-theme .mem-front-text {
+				color: #c2185b;
+			}
+
+			/* CHAIN */
+			.chain-display {
+				border-radius: 24px;
+				padding: 24px;
+				width: 100%;
+				max-width: 520px;
+				text-align: center;
+				margin-bottom: 16px;
+			}
+			.mj-theme .chain-display {
+				background: linear-gradient(145deg, #16213e, #0f3460);
+				border: 1px solid rgba(0, 212, 255, 0.2);
+			}
+			.ml-theme .chain-display {
+				background: linear-gradient(145deg, #fff0f6, #ffe4ef);
+				border: 1px solid rgba(255, 105, 180, 0.25);
+			}
+			.chain-question {
+				font-family: "Fredoka One", cursive;
+				font-size: clamp(1.8rem, 6vw, 3rem);
+				margin-bottom: 8px;
+			}
+			.mj-theme .chain-question {
+				color: #fff;
+			}
+			.ml-theme .chain-question {
+				color: #c2185b;
+			}
+			.chain-hint {
+				font-size: 0.9rem;
+				font-weight: 700;
+				margin-bottom: 16px;
+			}
+			.mj-theme .chain-hint {
+				color: rgba(255, 255, 255, 0.5);
+			}
+			.ml-theme .chain-hint {
+				color: rgba(194, 24, 91, 0.5);
+			}
+			.chain-input-row {
+				display: flex;
+				gap: 12px;
+				justify-content: center;
+				align-items: center;
+			}
+			.chain-input {
+				font-family: "Fredoka One", cursive;
+				font-size: 2rem;
+				width: 120px;
+				text-align: center;
+				border-radius: 14px;
+				outline: none;
+				padding: 10px;
+			}
+			.mj-theme .chain-input {
+				border: 3px solid rgba(0, 212, 255, 0.4);
+				background: rgba(0, 212, 255, 0.07);
+				color: #fff;
+			}
+			.ml-theme .chain-input {
+				border: 3px solid rgba(255, 105, 180, 0.4);
+				background: rgba(255, 105, 180, 0.07);
+				color: #c2185b;
+			}
+			.chain-streak {
+				font-family: "Fredoka One", cursive;
+				font-size: 1.4rem;
+				text-align: center;
+				margin-bottom: 8px;
+			}
+			.mj-theme .chain-streak {
+				color: var(--mj-gold);
+			}
+			.ml-theme .chain-streak {
+				color: var(--ml-gold);
+			}
+
+			/* VISUAL LEARN — SPECIAL EMOJI ROWS */
+			.visual-rows {
+				display: flex;
+				flex-direction: column;
+				gap: 4px;
+				align-items: flex-start;
+				margin: 12px 0;
+				width: 100%;
+			}
+			.visual-row {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 2px;
+				align-items: center;
+			}
+			.visual-row-emoji {
+				font-size: 1.4rem;
+				line-height: 1;
+				flex-shrink: 0;
+			}
+			.visual-row-label {
+				font-size: 0.75rem;
+				font-weight: 800;
+				margin-left: 6px;
+				opacity: 0.6;
+				white-space: nowrap;
+			}
+			@media (max-width: 400px) {
+				.visual-row-emoji {
+					font-size: 1.1rem;
+				}
+			}
+
+			/* LOGIC PUZZLE */
+			.logic-card {
+				border-radius: 24px;
+				padding: 24px;
+				width: 100%;
+				max-width: 520px;
+				text-align: center;
+				margin-bottom: 16px;
+			}
+			.mj-theme .logic-card {
+				background: linear-gradient(145deg, #16213e, #0f3460);
+				border: 1px solid rgba(0, 212, 255, 0.2);
+			}
+			.ml-theme .logic-card {
+				background: linear-gradient(145deg, #fff0f6, #ffe4ef);
+				border: 1px solid rgba(255, 105, 180, 0.25);
+			}
+			.logic-q {
+				font-size: 1.05rem;
+				font-weight: 800;
+				line-height: 1.5;
+				margin-bottom: 12px;
+			}
+			.mj-theme .logic-q {
+				color: rgba(255, 255, 255, 0.9);
+			}
+			.ml-theme .logic-q {
+				color: #c2185b;
+			}
+			.logic-hint {
+				font-size: 0.85rem;
+				font-weight: 700;
+				padding: 10px;
+				border-radius: 12px;
+				cursor: pointer;
+				margin-top: 8px;
+				transition: all 0.2s;
+			}
+			.mj-theme .logic-hint {
+				background: rgba(0, 212, 255, 0.1);
+				color: var(--mj-accent);
+				border: 1px dashed rgba(0, 212, 255, 0.3);
+			}
+			.ml-theme .logic-hint {
+				background: rgba(255, 105, 180, 0.1);
+				color: var(--ml-rose);
+				border: 1px dashed rgba(255, 105, 180, 0.3);
+			}
+			.logic-options {
+				display: grid;
+				grid-template-columns: repeat(2, 1fr);
+				gap: 12px;
+				width: 100%;
+				max-width: 520px;
+			}
+			.logic-opt {
+				border: 3px solid;
+				border-radius: 18px;
+				padding: 14px;
+				font-family: "Fredoka One", cursive;
+				font-size: 1.3rem;
+				cursor: pointer;
+				transition: all 0.15s;
+			}
+			.mj-theme .logic-opt {
+				background: linear-gradient(145deg, #16213e, #1a1a2e);
+				border-color: rgba(0, 212, 255, 0.2);
+				color: #fff;
+			}
+			.ml-theme .logic-opt {
+				background: var(--ml-card);
+				border-color: rgba(255, 105, 180, 0.25);
+				color: #c2185b;
+			}
+			.logic-opt:hover {
+				transform: scale(1.05);
+			}
+			.mj-theme .logic-opt:hover {
+				border-color: var(--mj-accent);
+			}
+			.ml-theme .logic-opt:hover {
+				border-color: var(--ml-rose);
+			}
+			.logic-opt.correct {
+				background: linear-gradient(135deg, #6bcb77, #20a052) !important;
+				color: #fff !important;
+				border-color: #6bcb77 !important;
+			}
+			.logic-opt.wrong {
+				background: linear-gradient(135deg, #ff6b6b, #ee3355) !important;
+				color: #fff !important;
+				border-color: #ff6b6b !important;
+				animation: shake 0.4s;
+			}
+
+			/* BUTTONS */
+			.primary-btn {
+				border: none;
+				border-radius: 50px;
+				padding: 14px 36px;
+				font-family: "Fredoka One", cursive;
+				font-size: 1.2rem;
+				cursor: pointer;
+				transition: transform 0.15s, box-shadow 0.15s;
+				display: inline-flex;
+				align-items: center;
+				gap: 8px;
+			}
+			.mj-theme .primary-btn {
+				background: linear-gradient(135deg, #00d4ff, #0066cc);
+				color: #fff;
+				box-shadow: 0 6px 20px rgba(0, 212, 255, 0.4);
+			}
+			.ml-theme .primary-btn {
+				background: linear-gradient(135deg, #ff69b4, #ff1493);
+				color: #fff;
+				box-shadow: 0 6px 20px rgba(255, 105, 180, 0.4);
+			}
+			.primary-btn:hover {
+				transform: translateY(-3px);
+			}
+			.back-btn {
+				margin-top: 16px;
+				border-radius: 50px;
+				padding: 10px 28px;
+				font-family: "Nunito", sans-serif;
+				font-size: 0.95rem;
+				font-weight: 800;
+				cursor: pointer;
+				transition: all 0.2s;
+			}
+			.mj-theme .back-btn {
+				background: rgba(255, 255, 255, 0.07);
+				color: rgba(255, 255, 255, 0.7);
+				border: 2px solid rgba(255, 255, 255, 0.15);
+			}
+			.ml-theme .back-btn {
+				background: rgba(194, 24, 91, 0.07);
+				color: rgba(194, 24, 91, 0.7);
+				border: 2px solid rgba(194, 24, 91, 0.2);
+			}
+			.back-btn:hover {
+				transform: translateX(-4px);
+			}
+			.submit-btn {
+				border: none;
+				border-radius: 50px;
+				padding: 14px 36px;
+				font-family: "Fredoka One", cursive;
+				font-size: 1.1rem;
+				cursor: pointer;
+				margin-top: 16px;
+				transition: transform 0.15s;
+			}
+			.mj-theme .submit-btn {
+				background: linear-gradient(135deg, #7c3aed, #4f00cc);
+				color: #fff;
+				box-shadow: 0 6px 20px rgba(124, 58, 237, 0.4);
+			}
+			.ml-theme .submit-btn {
+				background: linear-gradient(135deg, #9b59b6, #6c3483);
+				color: #fff;
+				box-shadow: 0 6px 20px rgba(155, 89, 182, 0.4);
+			}
+			.submit-btn:hover {
+				transform: translateY(-2px);
+			}
+			.status-text {
+				font-weight: 800;
+				font-size: 1rem;
+				text-align: center;
+				margin-top: 14px;
+			}
+			.mj-theme .status-text {
+				color: rgba(255, 255, 255, 0.7);
+			}
+			.ml-theme .status-text {
+				color: rgba(194, 24, 91, 0.7);
+			}
+
+			/* RESULT */
+			#resultScreen {
+				justify-content: center;
+			}
+			.mj-theme #resultScreen {
+				background: linear-gradient(160deg, #0f0c29, #1a1a4e, #0d2550);
+			}
+			.ml-theme #resultScreen {
+				background: linear-gradient(160deg, #fff0f6, #ffd6e8, #ffe4ef);
+			}
+			.result-inner {
+				text-align: center;
+				padding: 20px;
+				max-width: 500px;
+				width: 100%;
+			}
+			.trophy-emoji {
+				font-size: clamp(5rem, 15vw, 8rem);
+				display: block;
+				animation: trophyPulse 1s infinite alternate;
+				margin-bottom: 10px;
+			}
+			@keyframes trophyPulse {
+				from {
+					transform: scale(0.95) rotate(-3deg);
+				}
+				to {
+					transform: scale(1.08) rotate(3deg);
+				}
+			}
+			.result-title {
+				font-family: "Fredoka One", cursive;
+				font-size: clamp(2rem, 7vw, 3rem);
+				margin-bottom: 10px;
+			}
+			.mj-theme .result-title {
+				color: var(--mj-gold);
+			}
+			.ml-theme .result-title {
+				color: var(--ml-rose);
+			}
+			.result-stars {
+				font-size: clamp(2.5rem, 8vw, 4rem);
+				margin: 12px 0;
+				display: block;
+			}
+			.result-score {
+				font-size: 1.1rem;
+				font-weight: 800;
+				margin: 8px 0;
+			}
+			.mj-theme .result-score {
+				color: rgba(255, 255, 255, 0.8);
+			}
+			.ml-theme .result-score {
+				color: rgba(194, 24, 91, 0.8);
+			}
+			.result-btns {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 12px;
+				justify-content: center;
+				margin-top: 24px;
+			}
+			.rbtn {
+				padding: 14px 28px;
+				border: none;
+				border-radius: 50px;
+				font-family: "Fredoka One", cursive;
+				font-size: 1.1rem;
+				cursor: pointer;
+				transition: transform 0.2s;
+			}
+			.rbtn:hover {
+				transform: translateY(-3px);
+			}
+			.mj-theme .rbtn.primary {
+				background: var(--mj-gold);
+				color: #2d1b00;
+				box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+			}
+			.ml-theme .rbtn.primary {
+				background: var(--ml-rose);
+				color: #fff;
+				box-shadow: 0 6px 20px rgba(255, 20, 147, 0.4);
+			}
+			.mj-theme .rbtn.secondary {
+				background: rgba(255, 255, 255, 0.12);
+				color: rgba(255, 255, 255, 0.8);
+				border: 2px solid rgba(255, 255, 255, 0.3);
+			}
+			.ml-theme .rbtn.secondary {
+				background: rgba(194, 24, 91, 0.1);
+				color: #c2185b;
+				border: 2px solid rgba(194, 24, 91, 0.3);
+			}
+
+			/* FEEDBACK + CONFETTI */
+			.feedback {
+				position: fixed;
+				top: 50%;
+				left: 50%;
+				transform: translate(-50%, -50%) scale(0);
+				z-index: 500;
+				font-size: 5rem;
+				pointer-events: none;
+				transition: transform 0.2s, opacity 0.3s;
+				opacity: 0;
+				text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+			}
+			.feedback.show {
+				transform: translate(-50%, -50%) scale(1);
+				opacity: 1;
+			}
+			.feedback.hide {
+				transform: translate(-50%, -80%) scale(0.4);
+				opacity: 0;
+			}
+			.firework-container {
+				position: fixed;
+				inset: 0;
+				pointer-events: none;
+				z-index: 200;
+				overflow: hidden;
+			}
+			.confetti-piece {
+				position: absolute;
+				border-radius: 3px;
+				animation: confettiFall linear forwards;
+			}
+			@keyframes confettiFall {
+				0% {
+					transform: translateY(-20px) rotate(0) scaleX(1);
+					opacity: 1;
+				}
+				100% {
+					transform: translateY(100vh) rotate(720deg) scaleX(-1);
+					opacity: 0;
+				}
+			}
+
+			/* AUDIO BTN */
+			.audio-indicator {
+				position: fixed;
+				bottom: 20px;
+				right: 20px;
+				border: none;
+				border-radius: 50px;
+				padding: 10px 18px;
+				font-family: "Nunito", sans-serif;
+				font-weight: 800;
+				font-size: 0.85rem;
+				cursor: pointer;
+				z-index: 300;
+				display: flex;
+				align-items: center;
+				gap: 6px;
+				transition: all 0.2s;
+			}
+			.mj-theme .audio-indicator {
+				background: rgba(0, 212, 255, 0.2);
+				color: var(--mj-accent);
+				border: 1px solid rgba(0, 212, 255, 0.3);
+			}
+			.ml-theme .audio-indicator {
+				background: rgba(255, 105, 180, 0.2);
+				color: var(--ml-rose);
+				border: 1px solid rgba(255, 105, 180, 0.3);
+			}
+			.audio-indicator:hover {
+				transform: scale(1.1);
+			}
+			.audio-dot {
+				width: 8px;
+				height: 8px;
+				border-radius: 50%;
+				background: currentColor;
+				animation: audioPulse 1s infinite alternate;
+			}
+			@keyframes audioPulse {
+				from {
+					opacity: 0.3;
+				}
+				to {
+					opacity: 1;
+				}
+			}
+
+			/* THEMES */
+			.mj-theme {
+				background: linear-gradient(160deg, #0a0a1e 0%, #0f1a30 40%, #0a1520 100%);
+			}
+			.ml-theme {
+				background: linear-gradient(160deg, #fff0f6 0%, #ffe4ef 40%, #fff9f0 100%);
+			}
+
+			/* JESSE MCCARNET BUTTON GLOW */
+			.jesse-btn {
+				animation: jessieGlow 2s infinite alternate;
+			}
+			@keyframes jessieGlow {
+				from {
+					box-shadow: 0 0 10px rgba(255, 105, 180, 0.3);
+				}
+				to {
+					box-shadow: 0 0 30px rgba(255, 20, 147, 0.8);
+				}
+			}
+
+			@media (max-width: 480px) {
+				.table-grid {
+					grid-template-columns: 1fr;
+				}
+				.match-grid {
+					grid-template-columns: repeat(3, 1fr);
+				}
+				.memory-grid {
+					grid-template-columns: repeat(4, 1fr);
+				}
+				.speed-choices {
+					grid-template-columns: repeat(3, 1fr);
+				}
+				.num-grid {
+					grid-template-columns: repeat(5, 1fr);
+				}
+				.logic-options {
+					grid-template-columns: repeat(2, 1fr);
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<!-- PROFILE SELECT -->
+		<div id="profileSelect">
+			<div class="particles" id="particles"></div>
+			<!-- SONIC LOGO SVG -->
+			<h1 class="ps-title">
+				<svg class="sonic-logo" width="50" height="50" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+					<circle cx="50" cy="50" r="48" fill="#1565C0" stroke="#00B0FF" stroke-width="3" />
+					<ellipse cx="50" cy="55" rx="28" ry="22" fill="#1565C0" />
+					<circle cx="50" cy="38" r="22" fill="#1565C0" />
+					<ellipse cx="50" cy="38" rx="19" ry="17" fill="#42A5F5" />
+					<!-- Eyes -->
+					<ellipse cx="43" cy="34" rx="5" ry="7" fill="white" />
+					<ellipse cx="57" cy="34" rx="5" ry="7" fill="white" />
+					<circle cx="44" cy="35" r="3.5" fill="#1A237E" />
+					<circle cx="58" cy="35" r="3.5" fill="#1A237E" />
+					<circle cx="45" cy="34" r="1.2" fill="white" />
+					<circle cx="59" cy="34" r="1.2" fill="white" />
+					<!-- Nose -->
+					<ellipse cx="50" cy="43" rx="5" ry="3" fill="#E91E63" />
+					<!-- Mouth smile -->
+					<path d="M44 47 Q50 53 56 47" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round" />
+					<!-- Spines -->
+					<path d="M68 30 Q80 15 75 5 Q65 20 60 28" fill="#1565C0" />
+					<path d="M72 40 Q88 25 86 14 Q73 30 65 38" fill="#1565C0" />
+					<!-- Shoes bottom -->
+					<ellipse cx="38" cy="75" rx="12" ry="7" fill="#F44336" />
+					<ellipse cx="62" cy="75" rx="12" ry="7" fill="#F44336" />
+					<rect x="28" y="70" width="20" height="8" rx="4" fill="#F44336" />
+					<rect x="52" y="70" width="20" height="8" rx="4" fill="#F44336" />
+					<rect x="26" y="73" width="24" height="5" rx="2.5" fill="#FF7043" />
+					<rect x="50" y="73" width="24" height="5" rx="2.5" fill="#FF7043" />
+				</svg>
+				KarraJadval
+			</h1>
+			<p class="ps-sub">O'yinchini tanlang / Choose Player</p>
+			<div class="profiles">
+				<div class="profile-card pc-muhammadjon" onclick="selectUser('mj')">
+					<div class="pc-avatar">
+						<img id="mjAvatarPreview" src="" alt="" style="display: none; width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 3px solid rgba(0, 212, 255, 0.5)" />
+						<span id="mjAvatarEmoji" style="font-size: 5rem">♟️</span>
+					</div>
+					<div class="pc-name">Muhammadjon</div>
+					<div class="pc-desc">🎮 Roblox & Shaxmat Ustasi</div>
+					<div class="pc-score">⭐ <span id="mjScorePreview">0</span> yulduz</div>
+					<button class="upload-photo-btn" onclick="event.stopPropagation();document.getElementById('mjPhotoInput').click()">📷 Rasm yuklash</button>
+					<input type="file" id="mjPhotoInput" accept="image/*" style="display: none" onchange="uploadPhoto('mj',this)" />
+				</div>
+				<div class="profile-card pc-malika" onclick="selectUser('ml')">
+					<div class="pc-avatar">
+						<img id="mlAvatarPreview" src="" alt="" style="display: none; width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 3px solid rgba(255, 20, 147, 0.5)" />
+						<span id="mlAvatarEmoji" style="font-size: 5rem">🎹</span>
+					</div>
+					<div class="pc-name">Malika Budur</div>
+					<div class="pc-desc">🎵 Pianino & Jesse McCartney fan</div>
+					<div class="pc-score">⭐ <span id="mlScorePreview">0</span> yulduz</div>
+					<button class="upload-photo-btn" onclick="event.stopPropagation();document.getElementById('mlPhotoInput').click()">📷 Rasm yuklash</button>
+					<input type="file" id="mlPhotoInput" accept="image/*" style="display: none" onchange="uploadPhoto('ml',this)" />
+				</div>
+			</div>
+		</div>
+
+		<!-- APP -->
+		<div id="app">
+			<!-- NAV -->
+			<nav class="nav" id="mainNav">
+				<div class="nav-logo" id="navLogo" onclick="goHome()">
+					<svg width="22" height="22" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="flex-shrink: 0">
+						<circle cx="50" cy="50" r="48" fill="#1565C0" />
+						<circle cx="50" cy="38" r="22" fill="#42A5F5" />
+						<ellipse cx="43" cy="34" rx="5" ry="7" fill="white" />
+						<ellipse cx="57" cy="34" rx="5" ry="7" fill="white" />
+						<circle cx="44" cy="35" r="3.5" fill="#1A237E" />
+						<circle cx="58" cy="35" r="3.5" fill="#1A237E" />
+						<ellipse cx="50" cy="43" rx="5" ry="3" fill="#E91E63" />
+						<path d="M44 47 Q50 53 56 47" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round" />
+					</svg>
+					KarraJadval
+				</div>
+				<div class="nav-right">
+					<div class="nav-stars">⭐ <span id="navStars">0</span></div>
+					<div class="rival-score" id="rivalScore">vs 🎮 0</div>
+					<button class="nav-home-btn" onclick="goHome()">🏠</button>
+					<button class="switch-user-btn" onclick="switchUser()">↩</button>
+				</div>
+			</nav>
+
+			<!-- HOME -->
+			<div class="screen active" id="homeScreen">
+				<div class="home-hero">
+					<h1 id="homeTitle">Salom! 🚀</h1>
+					<p id="homeSubtitle">Ko'paytirish jadvalini o'rgan!</p>
+				</div>
+				<div class="char-display" id="charDisplay" onclick="playThemeAudio()">
+					<div class="char-emoji" id="charEmojiDiv">♟️</div>
+					<div class="char-info">
+						<h3 id="charName">Shaxmat Ustasi</h3>
+						<p id="charDesc">♟️ Har bir to'g'ri javob — bir qadam oldinga!</p>
+					</div>
+					<button class="char-speak-btn" id="charSpeakBtn" onclick="playThemeAudio();event.stopPropagation()">🔊 Audio</button>
+				</div>
+				<div class="stats-bar">
+					<div class="stat-item"><span class="stat-val" id="statStars">0</span><span class="stat-label">Yulduzlarim ⭐</span></div>
+					<div class="stat-item"><span class="stat-val" id="statRival">0</span><span class="stat-label" id="statRivalLabel">Raqib ⭐</span></div>
+					<div class="stat-item"><span class="stat-val" id="statWins">0</span><span class="stat-label">O'yinlar 🎮</span></div>
+				</div>
+				<div class="modes-grid">
+					<div class="mode-card" onclick="selectMode('learn')">
+						<span class="mode-icon">📖</span>
+						<h3>O'rganish</h3>
+						<p>Jadvallarni ko'rgan holda o'rgan</p>
+					</div>
+					<div class="mode-card" onclick="selectMode('quiz')">
+						<span class="mode-icon" id="modeQuizIcon">🎮</span>
+						<h3>Viktorina</h3>
+						<p id="modeQuizDesc">To'g'ri javobni top</p>
+					</div>
+					<div class="mode-card" onclick="selectMode('fill')">
+						<span class="mode-icon">✏️</span>
+						<h3>To'ldirish</h3>
+						<p>Bo'sh joyni to'ldir</p>
+					</div>
+					<div class="mode-card" onclick="selectMode('match')">
+						<span class="mode-icon">🎯</span>
+						<h3>Moslashtir</h3>
+						<p>Tenglamani javob bilan mos keltir</p>
+					</div>
+					<div class="mode-card" onclick="selectMode('speed')">
+						<span class="mode-icon">⚡</span>
+						<h3>Tezlik</h3>
+						<p>Vaqt tugamay javob ber!</p>
+					</div>
+					<div class="mode-card" onclick="selectMode('memory')">
+						<span class="mode-icon">🃏</span>
+						<h3>Xotira</h3>
+						<p>Kartalarni eslab mos keltir</p>
+					</div>
+					<div class="mode-card" onclick="selectMode('chain')">
+						<span class="mode-icon">⛓️</span>
+						<h3>Zanjir</h3>
+						<p>Ketma-ket to'g'ri javob ber!</p>
+					</div>
+					<div class="mode-card" onclick="selectMode('visual')">
+						<span class="mode-icon">🌈</span>
+						<h3>Visual</h3>
+						<p>Ko'rish orqali o'rgan</p>
+					</div>
+					<div class="mode-card" onclick="selectMode('logic')">
+						<span class="mode-icon">🧩</span>
+						<h3>Mantiq</h3>
+						<p>Aqlli masalalarni yech!</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- NUM SELECT -->
+			<div class="screen" id="numSelectScreen">
+				<h2 class="page-title" id="numSelectTitle">Qaysi jadval?</h2>
+				<p class="page-sub" id="numSelectSub">Sonni tanlang 👇</p>
+				<div class="num-grid">
+					<button class="num-btn" onclick="startWithNum(1)">1</button>
+					<button class="num-btn" onclick="startWithNum(2)">2</button>
+					<button class="num-btn" onclick="startWithNum(3)">3</button>
+					<button class="num-btn" onclick="startWithNum(4)">4</button>
+					<button class="num-btn" onclick="startWithNum(5)">5</button>
+					<button class="num-btn" onclick="startWithNum(6)">6</button>
+					<button class="num-btn" onclick="startWithNum(7)">7</button>
+					<button class="num-btn" onclick="startWithNum(8)">8</button>
+					<button class="num-btn" onclick="startWithNum(9)">9</button>
+					<button class="num-btn" onclick="startWithNum(10)">10</button>
+				</div>
+				<button class="back-btn" onclick="goHome()">← Orqaga</button>
+			</div>
+
+			<!-- LEARN -->
+			<div class="screen" id="learnScreen">
+				<div class="learn-header">
+					<div class="big-num" id="learnBigNum">2</div>
+					<div class="learn-title-area">
+						<h2 id="learnTitle">2 ning jadvali</h2>
+						<p>⭐ yashil = kvadrat son!</p>
+					</div>
+				</div>
+				<div class="table-grid" id="tableCards"></div>
+				<div class="visual-strip" id="visualStrip"></div>
+				<div class="example-strip" id="exampleStrip"></div>
+				<button class="primary-btn" style="margin-top: 20px" onclick="selectMode('quiz')">🎮 O'ynash ➜</button>
+				<button class="back-btn" onclick="showScreen('numSelectScreen')">← Orqaga</button>
+			</div>
+
+			<!-- QUIZ -->
+			<div class="screen" id="quizScreen">
+				<div class="quiz-top">
+					<span class="q-count-label" id="qCount">1/10</span>
+					<div class="q-prog-bar"><div class="q-prog-fill" id="progressFill" style="width: 10%"></div></div>
+					<span class="q-count-label">⭐<span id="qStars">0</span></span>
+				</div>
+				<div class="question-card">
+					<div class="q-label" id="qLabel">Javob nima?</div>
+					<div class="q-text" id="qText"></div>
+					<div class="q-visual" id="qVisual"></div>
+				</div>
+				<div class="options" id="options"></div>
+				<button class="back-btn" onclick="goHome()">🏠 Bosh sahifa</button>
+			</div>
+
+			<!-- FILL -->
+			<div class="screen" id="fillScreen">
+				<div class="quiz-top">
+					<span class="q-count-label" id="fCount">1/10</span>
+					<div class="q-prog-bar"><div class="q-prog-fill" id="fProgressFill" style="width: 10%"></div></div>
+					<span class="q-count-label">⭐<span id="fStars">0</span></span>
+				</div>
+				<div class="fill-card">
+					<div class="q-label">Bo'sh joyni to'ldir ✏️</div>
+					<div class="fill-eq" id="fillEq"></div>
+				</div>
+				<button class="submit-btn" onclick="checkFill()">Tekshir ✓</button>
+				<button class="back-btn" onclick="goHome()" style="margin-top: 10px">🏠 Bosh sahifa</button>
+			</div>
+
+			<!-- MATCH -->
+			<div class="screen" id="matchScreen">
+				<h2 class="page-title">🎯 Moslashtir</h2>
+				<p class="page-sub">Tenglamani to'g'ri javob bilan mos keltir</p>
+				<div class="match-grid" id="matchGrid"></div>
+				<div class="status-text" id="matchStatus">Birinchi kartani tanlang!</div>
+				<button class="back-btn" onclick="goHome()">🏠 Bosh sahifa</button>
+			</div>
+
+			<!-- SPEED -->
+			<div class="screen" id="speedScreen">
+				<div class="quiz-top">
+					<span class="q-count-label" id="speedCount">0/10</span>
+					<div class="q-prog-bar"><div class="q-prog-fill" id="speedProgress" style="width: 0%"></div></div>
+					<span class="q-count-label">⭐<span id="speedStars">0</span></span>
+				</div>
+				<div class="speed-display">
+					<div class="speed-timer" id="speedTimer">10</div>
+					<div class="speed-eq" id="speedEq">3 × 4 = ?</div>
+				</div>
+				<div class="speed-choices" id="speedChoices"></div>
+				<button class="back-btn" onclick="goHome()">🏠 Bosh sahifa</button>
+			</div>
+
+			<!-- MEMORY -->
+			<div class="screen" id="memoryScreen">
+				<h2 class="page-title">🃏 Xotira O'yini</h2>
+				<p class="page-sub" id="memStatus">Kartalarni ochib mos juftlarini top!</p>
+				<div class="memory-grid" id="memoryGrid"></div>
+				<div class="status-text" id="memMatched">0 / 8 juft topildi</div>
+				<button class="back-btn" onclick="goHome()">🏠 Bosh sahifa</button>
+			</div>
+
+			<!-- CHAIN -->
+			<div class="screen" id="chainScreen">
+				<h2 class="page-title">⛓️ Zanjir O'yini</h2>
+				<p class="page-sub">Ketma-ket to'g'ri javob ber!</p>
+				<div class="chain-streak" id="chainStreak">🔥 0 ta ketma-ket</div>
+				<div class="chain-display">
+					<div class="chain-question" id="chainQ">2 × 3 = ?</div>
+					<div class="chain-hint" id="chainHint">Istalgan jadvaldan!</div>
+				</div>
+				<div class="chain-input-row">
+					<input class="chain-input" id="chainInput" type="number" min="0" max="200" placeholder="?" onkeydown="if(event.key==='Enter')checkChain()" />
+					<button class="submit-btn" style="margin: 0" onclick="checkChain()">✓</button>
+				</div>
+				<div class="status-text" id="chainStatus">Javob yozing!</div>
+				<button class="back-btn" onclick="goHome()">🏠 Bosh sahifa</button>
+			</div>
+
+			<!-- VISUAL LEARN -->
+			<div class="screen" id="visualScreen">
+				<h2 class="page-title">🌈 Visual O'rganish</h2>
+				<p class="page-sub" id="visualSub">Ko'rish orqali tushun</p>
+				<div class="question-card" id="visualCard">
+					<div class="q-label" id="visualLabel">Ko'paytirish nima?</div>
+					<div style="font-family: 'Fredoka One', cursive; font-size: 2.2rem; margin-bottom: 8px" id="visualMain">3 × 4</div>
+					<div class="visual-rows" id="visualRows"></div>
+					<div style="font-family: 'Fredoka One', cursive; font-size: 2rem; margin-top: 10px" id="visualAnswer">= ?</div>
+				</div>
+				<div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center">
+					<button class="primary-btn" onclick="nextVisual()">Keyingisi ➜</button>
+					<button class="submit-btn" onclick="speakVisual()">🔊 Eshit</button>
+				</div>
+				<button class="back-btn" onclick="goHome()">🏠 Bosh sahifa</button>
+			</div>
+
+			<!-- LOGIC PUZZLE -->
+			<div class="screen" id="logicScreen">
+				<div class="quiz-top">
+					<span class="q-count-label" id="logicCount">1/8</span>
+					<div class="q-prog-bar"><div class="q-prog-fill" id="logicProgress" style="width: 12%"></div></div>
+					<span class="q-count-label">⭐<span id="logicStars">0</span></span>
+				</div>
+				<div class="logic-card">
+					<div class="q-label">🧩 Mantiqiy Masala</div>
+					<div class="logic-q" id="logicQ"></div>
+					<div class="logic-hint" id="logicHintBtn" onclick="showLogicHint()">💡 Maslahat ko'rish (bosing)</div>
+				</div>
+				<div class="logic-options" id="logicOptions"></div>
+				<button class="back-btn" onclick="goHome()">🏠 Bosh sahifa</button>
+			</div>
+
+			<!-- RESULT -->
+			<div class="screen" id="resultScreen">
+				<div class="result-inner">
+					<span class="trophy-emoji" id="trophyEmoji">🏆</span>
+					<div class="result-title" id="resultTitle">Barakalla!</div>
+					<span class="result-stars" id="resultStarsRow"></span>
+					<div class="result-score" id="resultScore"></div>
+					<div class="result-btns">
+						<button class="rbtn primary" onclick="replayGame()">🔄 Yana o'yna</button>
+						<button class="rbtn secondary" onclick="goHome()">🏠 Bosh sahifa</button>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="feedback" id="feedback">✨</div>
+		<div class="firework-container" id="fireworks"></div>
+		<button class="audio-indicator" id="audioBtn" onclick="playThemeAudio()"><span class="audio-dot"></span><span id="audioBtnLabel">🔊 Musiqa</span></button>
+
+		<script>
+			// ===== DATA =====
+			const users = {
+				mj: {
+					name: "Muhammadjon",
+					stars: 0,
+					games: 0,
+					emoji: "♟️",
+					theme: "mj",
+					charName: "Shaxmat Ustasi",
+					charDesc: "♟️ Har bir to'g'ri javob — bir qadam oldinga!",
+					rivalLabel: "Malika",
+					photo: null,
+				},
+				ml: {
+					name: "Malika Budur",
+					stars: 0,
+					games: 0,
+					emoji: "🎹",
+					theme: "ml",
+					charName: "Pianino Malika",
+					charDesc: "🎵 Beautiful Soul kabi go'zal javoblar ber!",
+					rivalLabel: "Muhammadjon",
+					photo: null,
+				},
+			};
+
+			const saved = JSON.parse(localStorage.getItem("karraScores") || '{"mj":0,"ml":0,"mjGames":0,"mlGames":0,"mjPhoto":null,"mlPhoto":null}');
+			users.mj.stars = saved.mj || 0;
+			users.ml.stars = saved.ml || 0;
+			users.mj.games = saved.mjGames || 0;
+			users.ml.games = saved.mlGames || 0;
+			users.mj.photo = saved.mjPhoto || null;
+			users.ml.photo = saved.mlPhoto || null;
+
+			// Restore photos on profile select screen
+			if (users.mj.photo) {
+				document.getElementById("mjAvatarPreview").src = users.mj.photo;
+				document.getElementById("mjAvatarPreview").style.display = "block";
+				document.getElementById("mjAvatarEmoji").style.display = "none";
+			}
+			if (users.ml.photo) {
+				document.getElementById("mlAvatarPreview").src = users.ml.photo;
+				document.getElementById("mlAvatarPreview").style.display = "block";
+				document.getElementById("mlAvatarEmoji").style.display = "none";
+			}
+
+			function saveScores() {
+				localStorage.setItem(
+					"karraScores",
+					JSON.stringify({ mj: users.mj.stars, ml: users.ml.stars, mjGames: users.mj.games, mlGames: users.ml.games, mjPhoto: users.mj.photo, mlPhoto: users.ml.photo })
+				);
+				document.getElementById("mjScorePreview").textContent = users.mj.stars;
+				document.getElementById("mlScorePreview").textContent = users.ml.stars;
+			}
+			saveScores();
+
+			function uploadPhoto(user, input) {
+				const file = input.files[0];
+				if (!file) return;
+				const reader = new FileReader();
+				reader.onload = function (e) {
+					const data = e.target.result;
+					users[user].photo = data;
+					if (user === "mj") {
+						document.getElementById("mjAvatarPreview").src = data;
+						document.getElementById("mjAvatarPreview").style.display = "block";
+						document.getElementById("mjAvatarEmoji").style.display = "none";
+					} else {
+						document.getElementById("mlAvatarPreview").src = data;
+						document.getElementById("mlAvatarPreview").style.display = "block";
+						document.getElementById("mlAvatarEmoji").style.display = "none";
+					}
+					saveScores();
+				};
+				reader.readAsDataURL(file);
+			}
+
+			// ===== GLOBALS =====
+			let currentUser = "mj",
+				currentMode = "",
+				currentNum = 2;
+			let qIdx = 0,
+				qStars = 0,
+				qList = [];
+			let fillIdx = 0,
+				fillStars = 0,
+				fillList = [];
+			let matchFirst = null,
+				matchPairs = [],
+				matchSolved = 0;
+			let speedInterval = null,
+				speedQ = null,
+				speedSolved = 0,
+				speedStars = 0,
+				speedTotal = 10,
+				speedIdx = 0,
+				speedTimeLeft = 0;
+			let memCards = [],
+				memFirst = null,
+				memLocked = false,
+				memSolved = 0;
+			let chainStreak = 0,
+				chainMax = 0,
+				chainA = 0,
+				chainB = 0;
+			let visualA = 0,
+				visualB = 0;
+			let logicIdx = 0,
+				logicStars = 0,
+				logicList = [];
+			let bgAudio = null;
+
+			const colors = ["#FF6B6B", "#CC5DE8", "#4D96FF", "#6BCB77", "#FF922B", "#F783AC", "#20C997", "#74C0FC", "#94D82D", "#FFD93D"];
+			const mjEmojis = ["♟️", "🎮", "🕹️", "🏆", "⚔️", "🛡️", "💎", "🌟", "🎯", "🔥"];
+			const mlEmojis = ["🎹", "🌸", "💖", "🎀", "🌺", "✨", "🦋", "🌙", "🎵", "💝"];
+
+			const examples = {
+				1: "1 × 5: 1 ta qalam × 5 = 5 ta qalam 📝",
+				2: "2 × 3: 2 ta mushuk × 3 xonada = 6 ta mushuk 🐱",
+				3: "3 × 4: 3 ta uchburchak × 4 = 12 ta burchak 🔺",
+				4: "4 × 2: 4 ta g'ildirak × 2 mashinada = 8 ta 🚗",
+				5: "5 × 2: 5 ta barmoq × 2 qo'l = 10 ta barmoq ✋",
+				6: "6 × 2: 6 ta tuxum × 2 qutida = 12 ta 🥚",
+				7: "7 × 2: 7 kun × 2 hafta = 14 kun 📅",
+				8: "8 × 2: 8 ta oyoq × 2 qo'ng'irog'da = 16 ta 🕷️",
+				9: "9 × 3: 9 ta sharik × 3 bolada = 27 ta 🎈",
+				10: "10 × 3: 10 ta tanga × 3 qo'lda = 30 ta 🪙",
+			};
+
+			// ===== AUDIO FOR MJ: English =====
+			const mjAudiosEn = [
+				"Amazing! You're like a chess grandmaster!",
+				"Correct! Roblox champion skills activated!",
+				"Brilliant move! Keep going!",
+				"Perfect! You're unstoppable!",
+				"Great job! Chess players think fast!",
+				"Wow! That was super fast!",
+				"Excellent! One step closer to victory!",
+			];
+
+			// ===== AUDIO FOR ML: Russian =====
+			const mlAudiosRu = [
+				"Молодец! Красиво, как Beautiful Soul!",
+				"Правильно! Ты настоящая звезда!",
+				"Отлично! Как музыка Джесси!",
+				"Браво! Продолжай в том же духе!",
+				"Супер! Ты как пианистка на сцене!",
+				"Замечательно! Так держать!",
+				"Великолепно! Ты лучшая!",
+			];
+
+			// Roblox brainrot phrases (text-to-speech style)
+			const robloxMemes = [
+				"One brainrot! Sigma rizz activated!",
+				"Two brainrots! You're on fire!",
+				"Three brainrots! No cap, you're goated!",
+				"Skibidi! Correct answer, king!",
+				"Lucky block dropped! You got it!",
+				"Ohio rizz! Correct!",
+				"Fanum tax paid with correct answer!",
+				"Five brainrots! Absolute sigma behavior!",
+				"W rizz! Correct answer detected!",
+				"Based and correct! Skibidi toilet approves!",
+			];
+
+			let mjStreakCount = 0;
+
+			// ===== PARTICLES =====
+			(function () {
+				const p = document.getElementById("particles");
+				const cols = ["#00d4ff", "#ff69b4", "#ffd700", "#7c3aed", "#ff6b6b", "#6bcb77"];
+				for (let i = 0; i < 30; i++) {
+					const d = document.createElement("div");
+					d.className = "particle";
+					const sz = Math.random() * 12 + 4;
+					d.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random() * 100}%;background:${cols[Math.floor(Math.random() * cols.length)]};animation-duration:${
+						6 + Math.random() * 8
+					}s;animation-delay:${Math.random() * 8}s;opacity:.6;`;
+					p.appendChild(d);
+				}
+			})();
+
+			// ===== LOGIC PUZZLES =====
+			const logicPuzzles = [
+				{ q: "🐔 Bir fermerda 4 ta tovuq bor. Har bir tovuq kuniga 2 ta tuxum qo'yadi. 3 kun o'tsa, jami nechta tuxum bo'ladi?", hint: "4 × 2 × 3 = ?", ans: 24, opts: [18, 24, 20, 28] },
+				{ q: "🚌 Maktab avtobuslari 6 ta. Har birida 8 nafar o'quvchi bor. Jami nechta o'quvchi?", hint: "6 × 8 = ?", ans: 48, opts: [42, 48, 54, 40] },
+				{ q: "🍕 Malika 5 do'stiga pizza ulashmoqchi. Har birga 3 tadan bo'lak bersa, jami nechta bo'lak kerak?", hint: "5 × 3 = ?", ans: 15, opts: [12, 18, 15, 20] },
+				{ q: "⭐ Muhammadjon har kuni 7 ta chess masalasini yechadi. 4 kunda nechta masala yechadi?", hint: "7 × 4 = ?", ans: 28, opts: [24, 28, 32, 21] },
+				{ q: "🎁 Sinfdagi 9 ta bolaning har biriga 6 ta konfet berildi. Jami nechta konfet sarflandi?", hint: "9 × 6 = ?", ans: 54, opts: [48, 54, 63, 45] },
+				{ q: "🐠 Aquariumda 3 ta qator bor. Har qatorda 8 ta baliq. Jami nechta baliq?", hint: "3 × 8 = ?", ans: 24, opts: [18, 21, 24, 27] },
+				{ q: "🏃 Yugurish poygasida 5 ta jamoada 4 tadan ishtirokchi bor. Jami nechta ishtirokchi?", hint: "5 × 4 = ?", ans: 20, opts: [16, 20, 24, 18] },
+				{ q: "📚 Kutubxonada 7 ta javon bor. Har javonda 9 ta kitob. Jami nechta kitob bor?", hint: "7 × 9 = ?", ans: 63, opts: [56, 63, 72, 54] },
+				{ q: "🍎 Bog'da 6 ta olma daraxti bor. Har biri 10 ta olma beradi. Jami nechta olma?", hint: "6 × 10 = ?", ans: 60, opts: [50, 55, 60, 70] },
+				{ q: "🎮 Roblox o'yinida Muhammadjon har daqiqada 8 ta tanga yig'adi. 5 daqiqada nechta tanga?", hint: "8 × 5 = ?", ans: 40, opts: [32, 40, 48, 35] },
+				{ q: "🎵 Pianino klaviaturasida 7 ta oktava bor. Har oktavada 8 ta oq tugma. Jami nechta oq tugma?", hint: "7 × 8 = ?", ans: 56, opts: [48, 56, 63, 49] },
+				{ q: "🌸 Bog'dagi 4 ta gulzorda har birida 9 ta lola. Jami nechta lola?", hint: "4 × 9 = ?", ans: 36, opts: [28, 32, 36, 40] },
+				{ q: "🚂 Poyezdda 8 ta vagon bor. Har vagonida 7 ta o'rindiq. Jami nechta o'rindiq?", hint: "8 × 7 = ?", ans: 56, opts: [49, 56, 63, 48] },
+				{ q: "🦋 Malika 3 ta daftar sotib oldi. Har daftarda 10 ta varaq. Jami nechta varaq?", hint: "3 × 10 = ?", ans: 30, opts: [20, 25, 30, 35] },
+				{ q: "⚽ Futbol musobaqasida 6 ta jamoa, har jamoa 5 ta o'yin o'ynadi. Jami nechta o'yin?", hint: "6 × 5 = ?", ans: 30, opts: [24, 30, 36, 25] },
+			];
+
+			// ===== USER SELECT =====
+			function selectUser(u) {
+				currentUser = u;
+				document.getElementById("profileSelect").style.display = "none";
+				document.getElementById("app").style.display = "block";
+				applyTheme();
+				updateNav();
+				showScreen("homeScreen");
+				stopBgAudio();
+			}
+
+			function applyTheme() {
+				const app = document.getElementById("app"),
+					u = users[currentUser];
+				app.className = u.theme + "-theme";
+				document.getElementById("mainNav").className = "nav " + (u.theme === "mj" ? "mj-nav" : "ml-nav");
+				document.getElementById("homeTitle").textContent = `Salom, ${u.name}! 🚀`;
+				document.getElementById("homeSubtitle").textContent = u.theme === "mj" ? "Shaxmat kabi aqlli bo'l! 🎮" : "Pianino kabi ohangdor o'rgan! 🎵";
+
+				// Char display with photo
+				const charDiv = document.getElementById("charEmojiDiv");
+				if (u.photo) {
+					charDiv.innerHTML = `<img src="${u.photo}" style="width:70px;height:70px;border-radius:50%;object-fit:cover;border:3px solid ${
+						u.theme === "mj" ? "rgba(0,212,255,.5)" : "rgba(255,20,147,.5)"
+					};animation:bounce 2s infinite"/>`;
+				} else {
+					charDiv.innerHTML = u.emoji;
+				}
+				document.getElementById("charName").textContent = u.charName;
+				document.getElementById("charDesc").textContent = u.charDesc;
+				document.getElementById("navLogo").innerHTML = document.getElementById("navLogo").innerHTML.replace(/KarraJadval.*/, "KarraJadval");
+
+				if (u.theme === "mj") {
+					document.getElementById("modeQuizIcon").textContent = "♟️";
+					document.getElementById("modeQuizDesc").textContent = "Shaxmat ustaligi bilan javob ber!";
+					document.getElementById("audioBtnLabel").textContent = "🎮 Roblox";
+					document.getElementById("audioBtn").classList.remove("jesse-btn");
+				} else {
+					document.getElementById("modeQuizIcon").textContent = "🎹";
+					document.getElementById("modeQuizDesc").textContent = "Nota kabi to'g'ri javobni top!";
+					document.getElementById("audioBtnLabel").textContent = "🎵 Beautiful Soul";
+					document.getElementById("audioBtn").classList.add("jesse-btn");
+				}
+			}
+
+			function updateNav() {
+				const u = users[currentUser],
+					rival = currentUser === "mj" ? users.ml : users.mj;
+				document.getElementById("navStars").textContent = u.stars;
+				document.getElementById("rivalScore").textContent = `vs ${rival.emoji} ${rival.stars}`;
+				document.getElementById("statStars").textContent = u.stars;
+				document.getElementById("statRival").textContent = rival.stars;
+				document.getElementById("statRivalLabel").textContent = rival.name + " ⭐";
+				document.getElementById("statWins").textContent = u.games;
+			}
+
+			function switchUser() {
+				document.getElementById("app").style.display = "none";
+				document.getElementById("profileSelect").style.display = "flex";
+				stopBgAudio();
+				saveScores();
+			}
+
+			function goHome() {
+				if (speedInterval) {
+					clearInterval(speedInterval);
+					speedInterval = null;
+				}
+				showScreen("homeScreen");
+			}
+
+			function showScreen(id) {
+				document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
+				document.getElementById(id).classList.add("active");
+				window.scrollTo(0, 0);
+			}
+
+			function selectMode(mode) {
+				currentMode = mode;
+				if (mode === "chain") {
+					startChain();
+					return;
+				}
+				if (mode === "visual") {
+					startVisual();
+					return;
+				}
+				if (mode === "logic") {
+					startLogic();
+					return;
+				}
+				const titles = {
+					learn: "Qaysi jadvalni o'rganasiz?",
+					quiz: "Viktorina — qaysi jadval?",
+					fill: "To'ldirish — qaysi jadval?",
+					match: "Moslashtirish — qaysi jadval?",
+					speed: "Tezlik o'yini — qaysi jadval?",
+					memory: "Xotira o'yini — qaysi jadval?",
+				};
+				const subs = { learn: "📖 Sonni tanlang", quiz: "🎮 Sonni tanlang", fill: "✏️ Sonni tanlang", match: "🎯 Sonni tanlang", speed: "⚡ Sonni tanlang", memory: "🃏 Sonni tanlang" };
+				document.getElementById("numSelectTitle").textContent = titles[mode] || "Qaysi jadval?";
+				document.getElementById("numSelectSub").textContent = subs[mode] || "Sonni tanlang";
+				showScreen("numSelectScreen");
+			}
+
+			function startWithNum(n) {
+				currentNum = n;
+				if (currentMode === "learn") startLearn();
+				else if (currentMode === "quiz") startQuiz();
+				else if (currentMode === "fill") startFill();
+				else if (currentMode === "match") startMatch();
+				else if (currentMode === "speed") startSpeed();
+				else if (currentMode === "memory") startMemory();
+			}
+
+			// ===== LEARN =====
+			function startLearn() {
+				const c = colors[currentNum - 1];
+				document.getElementById("learnBigNum").textContent = currentNum;
+				document.getElementById("learnBigNum").style.background = c;
+				document.getElementById("learnTitle").textContent = currentNum + " ning jadvali";
+				const em = currentUser === "mj" ? mjEmojis[currentNum - 1] : mlEmojis[currentNum - 1];
+				let vStr = "";
+				for (let i = 0; i < Math.min(currentNum * 5, 50); i++) vStr += em;
+				document.getElementById("visualStrip").textContent = vStr + " = " + currentNum + "×5=" + currentNum * 5;
+				document.getElementById("exampleStrip").textContent = "💡 " + examples[currentNum];
+				const tc = document.getElementById("tableCards");
+				tc.innerHTML = "";
+				for (let j = 1; j <= 10; j++) {
+					const sq = currentNum === j,
+						d = document.createElement("div");
+					d.className = "tc" + (sq ? " square-cell" : "");
+					if (!sq) d.style.borderLeftColor = c;
+					d.innerHTML = `<div class="tc-eq">${currentNum}×${j}=${currentNum * j}</div><div class="tc-ans" style="background:${sq ? "#6BCB77" : c}">${currentNum * j}</div><span class="tc-star">${
+						sq ? "⭐" : ""
+					}</span>`;
+					d.onclick = () => {
+						showFeedback("✨");
+						speak(`${currentNum} times ${j} equals ${currentNum * j}`, currentUser);
+					};
+					tc.appendChild(d);
+				}
+				showScreen("learnScreen");
+			}
+
+			// ===== QUIZ =====
+			function startQuiz() {
+				qList = [];
+				qIdx = 0;
+				qStars = 0;
+				mjStreakCount = 0;
+				for (let j = 1; j <= 10; j++) qList.push({ a: currentNum, b: j, ans: currentNum * j });
+				shuffle(qList);
+				document.getElementById("qStars").textContent = 0;
+				document.getElementById("qLabel").textContent = currentUser === "mj" ? "♟️ Shaxmat yurishi — Javob nima?" : "🎹 Nota topish — Javob nima?";
+				renderQuestion();
+				showScreen("quizScreen");
+			}
+
+			function renderQuestion() {
+				if (qIdx >= qList.length) {
+					showResult("quiz", qStars, 10);
+					return;
+				}
+				const q = qList[qIdx];
+				document.getElementById("qCount").textContent = qIdx + 1 + "/" + qList.length;
+				document.getElementById("progressFill").style.width = ((qIdx + 1) / qList.length) * 100 + "%";
+				document.getElementById("qText").innerHTML = `<span style="color:${colors[q.a - 1]}">${q.a}</span> × <span style="color:${colors[q.b - 1]}">${q.b}</span> = <span class="q-blank"></span>`;
+				const em = currentUser === "mj" ? mjEmojis[q.a - 1] : mlEmojis[q.a - 1];
+				let vis = "";
+				for (let i = 0; i < Math.min(q.ans, 20); i++) vis += em;
+				if (q.ans > 20) vis += " ...";
+				document.getElementById("qVisual").textContent = vis;
+				const opts = genOptions(q.ans, 4),
+					ob = document.getElementById("options");
+				ob.innerHTML = "";
+				opts.forEach((o) => {
+					const b = document.createElement("button");
+					b.className = "opt-btn";
+					b.textContent = o;
+					b.onclick = () => answerQuiz(b, o, q.ans);
+					ob.appendChild(b);
+				});
+			}
+
+			function answerQuiz(btn, chosen, correct) {
+				document.querySelectorAll(".opt-btn").forEach((b) => (b.disabled = true));
+				if (chosen === correct) {
+					btn.classList.add("correct");
+					qStars++;
+					addStars(1);
+					mjStreakCount++;
+					document.getElementById("qStars").textContent = qStars;
+					const feedEmoji = currentUser === "mj" ? ["🏆", "♟️", "🎮", "⭐", "🌟"] : ["🎵", "💖", "🎹", "✨", "🌸"];
+					showFeedback(feedEmoji[Math.floor(Math.random() * feedEmoji.length)]);
+					if (currentUser === "mj") {
+						const meme = robloxMemes[Math.min(mjStreakCount - 1, robloxMemes.length - 1)];
+						speak(meme, "mj");
+					} else {
+						speak(mlAudiosRu[qIdx % mlAudiosRu.length], "ml");
+					}
+				} else {
+					btn.classList.add("wrong");
+					mjStreakCount = 0;
+					document.querySelectorAll(".opt-btn").forEach((b) => {
+						if (parseInt(b.textContent) === correct) b.classList.add("correct");
+					});
+					showFeedback("😅");
+					speak(currentUser === "mj" ? `Wrong! The correct answer is ${correct}` : `Неправильно! Правильный ответ: ${correct}`, currentUser);
+				}
+				setTimeout(() => {
+					qIdx++;
+					renderQuestion();
+				}, 1200);
+			}
+
+			// ===== FILL =====
+			function startFill() {
+				fillList = [];
+				fillIdx = 0;
+				fillStars = 0;
+				mjStreakCount = 0;
+				for (let j = 1; j <= 10; j++) fillList.push({ a: currentNum, b: j, ans: currentNum * j });
+				shuffle(fillList);
+				document.getElementById("fStars").textContent = 0;
+				renderFill();
+				showScreen("fillScreen");
+			}
+
+			function renderFill() {
+				if (fillIdx >= fillList.length) {
+					showResult("fill", fillStars, 10);
+					return;
+				}
+				const q = fillList[fillIdx];
+				document.getElementById("fCount").textContent = fillIdx + 1 + "/" + fillList.length;
+				document.getElementById("fProgressFill").style.width = ((fillIdx + 1) / fillList.length) * 100 + "%";
+				document.getElementById("fillEq").innerHTML = `<span style="color:${colors[q.a - 1]}">${q.a}</span><span style="opacity:.5">×</span><span style="color:${colors[q.b - 1]}">${
+					q.b
+				}</span><span style="opacity:.5">=</span><input class="fill-input" id="fillAns" type="number" min="0" max="200" placeholder="?" onkeydown="if(event.key==='Enter')checkFill()">`;
+				setTimeout(() => {
+					const el = document.getElementById("fillAns");
+					if (el) el.focus();
+				}, 100);
+			}
+
+			function checkFill() {
+				const el = document.getElementById("fillAns");
+				if (!el) return;
+				const val = parseInt(el.value),
+					q = fillList[fillIdx];
+				if (isNaN(val)) {
+					el.style.borderColor = "#FF6B6B";
+					return;
+				}
+				if (val === q.ans) {
+					fillStars++;
+					addStars(1);
+					mjStreakCount++;
+					document.getElementById("fStars").textContent = fillStars;
+					showFeedback(currentUser === "mj" ? "♟️" : "🎹");
+					if (currentUser === "mj") speak(robloxMemes[mjStreakCount % robloxMemes.length], "mj");
+					else speak(mlAudiosRu[fillIdx % mlAudiosRu.length], "ml");
+					el.style.background = currentUser === "mj" ? "rgba(0,212,255,.15)" : "rgba(255,105,180,.15)";
+				} else {
+					mjStreakCount = 0;
+					showFeedback("😅");
+					el.style.background = "rgba(255,100,100,.15)";
+					speak(currentUser === "mj" ? `Incorrect. Correct answer is ${q.ans}` : `Неверно. Правильный ответ: ${q.ans}`, currentUser);
+				}
+				setTimeout(() => {
+					fillIdx++;
+					renderFill();
+				}, 1100);
+			}
+
+			// ===== MATCH =====
+			function startMatch() {
+				matchFirst = null;
+				matchSolved = 0;
+				const chosen = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]).slice(0, 4);
+				matchPairs = [];
+				chosen.forEach((j) =>
+					matchPairs.push({ id: "eq" + j, text: `${currentNum}×${j}`, val: currentNum * j, type: "eq" }, { id: "ans" + j, text: String(currentNum * j), val: currentNum * j, type: "ans" })
+				);
+				shuffle(matchPairs);
+				const mg = document.getElementById("matchGrid");
+				mg.innerHTML = "";
+				matchPairs.forEach((p) => {
+					const d = document.createElement("div");
+					d.className = "match-card";
+					d.id = "mc-" + p.id;
+					d.textContent = p.text;
+					d.dataset.val = p.val;
+					d.dataset.id = p.id;
+					d.dataset.type = p.type;
+					d.onclick = () => clickMatch(d);
+					mg.appendChild(d);
+				});
+				document.getElementById("matchStatus").textContent = "Birinchi kartani tanlang!";
+				showScreen("matchScreen");
+			}
+
+			function clickMatch(el) {
+				if (el.classList.contains("matched") || el.classList.contains("selected")) return;
+				el.classList.add("selected");
+				if (!matchFirst) {
+					matchFirst = el;
+					document.getElementById("matchStatus").textContent = "Juftini toping!";
+					return;
+				}
+				const v1 = parseInt(matchFirst.dataset.val),
+					v2 = parseInt(el.dataset.val),
+					t1 = matchFirst.dataset.type,
+					t2 = el.dataset.type;
+				if (v1 === v2 && t1 !== t2) {
+					matchFirst.classList.remove("selected");
+					el.classList.remove("selected");
+					matchFirst.classList.add("matched");
+					el.classList.add("matched");
+					matchSolved++;
+					addStars(1);
+					const feedEmoji = currentUser === "mj" ? ["🏆", "♟️", "🎮", "⭐"][matchSolved % 4] : ["🎵", "💖", "🎹", "✨"][matchSolved % 4];
+					showFeedback(feedEmoji);
+					speak(currentUser === "mj" ? "Correct match! Well done!" : "Правильно! Молодец!", currentUser);
+					if (matchSolved === matchPairs.length / 2) {
+						document.getElementById("matchStatus").textContent = "🎉 Hammasi to'g'ri!";
+						setTimeout(() => showResult("match", matchSolved, matchPairs.length / 2), 1200);
+					} else document.getElementById("matchStatus").textContent = "Zo'r! Davom eting!";
+				} else {
+					matchFirst.classList.add("wrong-flash");
+					el.classList.add("wrong-flash");
+					speak(currentUser === "mj" ? "Oops, wrong match!" : "Ой, неверно!", currentUser);
+					showFeedback("😅");
+					setTimeout(() => {
+						matchFirst.classList.remove("selected", "wrong-flash");
+						el.classList.remove("selected", "wrong-flash");
+					}, 700);
+					document.getElementById("matchStatus").textContent = "Xato! Qaytadan urining";
+				}
+				matchFirst = null;
+			}
+
+			// ===== SPEED =====
+			function startSpeed() {
+				speedSolved = 0;
+				speedStars = 0;
+				speedIdx = 0;
+				mjStreakCount = 0;
+				document.getElementById("speedCount").textContent = "0/" + speedTotal;
+				document.getElementById("speedProgress").style.width = "0%";
+				document.getElementById("speedStars").textContent = 0;
+				nextSpeedQ();
+				showScreen("speedScreen");
+			}
+
+			function nextSpeedQ() {
+				if (speedIdx >= speedTotal) {
+					showResult("speed", speedStars, speedTotal);
+					return;
+				}
+				if (speedInterval) {
+					clearInterval(speedInterval);
+					speedInterval = null;
+				}
+				const b = Math.floor(Math.random() * 10) + 1;
+				speedQ = { a: currentNum, b: b, ans: currentNum * b };
+				speedTimeLeft = 12;
+				document.getElementById("speedEq").textContent = `${speedQ.a} × ${speedQ.b} = ?`;
+				renderSpeedChoices();
+				updateSpeedTimer();
+				speedInterval = setInterval(() => {
+					speedTimeLeft--;
+					updateSpeedTimer();
+					if (speedTimeLeft <= 0) {
+						clearInterval(speedInterval);
+						speedInterval = null;
+						showFeedback("⏰");
+						speak(currentUser === "mj" ? `Time's up! Answer was ${speedQ.ans}` : `Время вышло! Ответ: ${speedQ.ans}`, currentUser);
+						document.querySelectorAll(".spd-btn").forEach((b) => (b.disabled = true));
+						speedIdx++;
+						setTimeout(nextSpeedQ, 1200);
+					}
+				}, 1000);
+			}
+
+			function updateSpeedTimer() {
+				const el = document.getElementById("speedTimer");
+				el.textContent = speedTimeLeft;
+				el.className = "speed-timer" + (speedTimeLeft <= 4 ? " warning" : "");
+			}
+
+			function renderSpeedChoices() {
+				const opts = genOptions(speedQ.ans, 3),
+					sc = document.getElementById("speedChoices");
+				sc.innerHTML = "";
+				opts.forEach((o) => {
+					const b = document.createElement("button");
+					b.className = "spd-btn";
+					b.textContent = o;
+					b.onclick = () => answerSpeed(o);
+					sc.appendChild(b);
+				});
+			}
+
+			function answerSpeed(chosen) {
+				if (speedInterval) {
+					clearInterval(speedInterval);
+					speedInterval = null;
+				}
+				document.querySelectorAll(".spd-btn").forEach((b) => {
+					b.disabled = true;
+					if (parseInt(b.textContent) === speedQ.ans) b.style.background = "linear-gradient(135deg,#6BCB77,#20a052)";
+				});
+				if (chosen === speedQ.ans) {
+					speedStars++;
+					speedSolved++;
+					mjStreakCount++;
+					addStars(1);
+					const bonus = Math.max(0, speedTimeLeft - 5);
+					if (bonus > 0) addStars(bonus);
+					document.getElementById("speedStars").textContent = speedStars;
+					showFeedback(currentUser === "mj" ? "⚡" : "🎵");
+					speak(currentUser === "mj" ? robloxMemes[mjStreakCount % robloxMemes.length] : `Правильно! ${bonus > 0 ? "Бонус " + bonus + "!" : ""}`, currentUser);
+				} else {
+					mjStreakCount = 0;
+					showFeedback("😅");
+					speak(currentUser === "mj" ? `Incorrect! Answer was ${speedQ.ans}` : `Неправильно! Ответ: ${speedQ.ans}`, currentUser);
+				}
+				speedIdx++;
+				document.getElementById("speedCount").textContent = speedIdx + "/" + speedTotal;
+				document.getElementById("speedProgress").style.width = (speedIdx / speedTotal) * 100 + "%";
+				setTimeout(nextSpeedQ, 1100);
+			}
+
+			// ===== MEMORY =====
+			function startMemory() {
+				memFirst = null;
+				memLocked = false;
+				memSolved = 0;
+				const nums = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]).slice(0, 8);
+				memCards = [];
+				nums.forEach((j) => {
+					memCards.push({ id: "eq" + j, text: `${currentNum}×${j}`, val: currentNum * j, paired: false });
+					memCards.push({ id: "ans" + j, text: String(currentNum * j), val: currentNum * j, paired: false });
+				});
+				shuffle(memCards);
+				const mg = document.getElementById("memoryGrid");
+				mg.innerHTML = "";
+				memCards.forEach((c, i) => {
+					const d = document.createElement("div");
+					d.className = "mem-card";
+					d.dataset.idx = i;
+					const bf = document.createElement("div");
+					bf.className = "mem-card-inner mem-back-face";
+					bf.innerHTML = `<span class="mem-back">${currentUser === "mj" ? "♟️" : "🎹"}</span>`;
+					const ff = document.createElement("div");
+					ff.className = "mem-card-inner mem-front-face";
+					ff.innerHTML = `<span class="mem-front-text">${c.text}</span>`;
+					d.appendChild(bf);
+					d.appendChild(ff);
+					d.onclick = () => clickMemory(d, i);
+					mg.appendChild(d);
+				});
+				document.getElementById("memMatched").textContent = "0 / 8 juft topildi";
+				document.getElementById("memStatus").textContent = "Kartalarni ochib mos juftlarini top!";
+				showScreen("memoryScreen");
+			}
+
+			function clickMemory(el, idx) {
+				if (memLocked || el.classList.contains("flipped") || el.classList.contains("matched")) return;
+				el.classList.add("flipped");
+				if (!memFirst) {
+					memFirst = { el, idx };
+					return;
+				}
+				const c1 = memCards[memFirst.idx],
+					c2 = memCards[idx];
+				if (c1.val === c2.val && c1.id !== c2.id) {
+					memLocked = true;
+					setTimeout(() => {
+						memFirst.el.classList.add("matched");
+						el.classList.add("matched");
+						memSolved++;
+						addStars(2);
+						document.getElementById("memMatched").textContent = `${memSolved} / 8 juft topildi`;
+						showFeedback(currentUser === "mj" ? "🏆" : "💖");
+						speak(currentUser === "mj" ? "Match found! Great memory!" : "Пара найдена! Молодец!", currentUser);
+						if (memSolved === 8) setTimeout(() => showResult("memory", memSolved, 8), 800);
+						memFirst = null;
+						memLocked = false;
+					}, 500);
+				} else {
+					memLocked = true;
+					setTimeout(() => {
+						memFirst.el.classList.remove("flipped");
+						el.classList.remove("flipped");
+						memFirst = null;
+						memLocked = false;
+						showFeedback("😅");
+					}, 900);
+				}
+			}
+
+			// ===== CHAIN =====
+			function startChain() {
+				chainStreak = 0;
+				chainMax = 0;
+				mjStreakCount = 0;
+				document.getElementById("chainStreak").textContent = "🔥 0 ta ketma-ket";
+				document.getElementById("chainStatus").textContent = "Javob yozing!";
+				nextChainQ();
+				showScreen("chainScreen");
+			}
+
+			function nextChainQ() {
+				chainA = Math.floor(Math.random() * 10) + 1;
+				chainB = Math.floor(Math.random() * 10) + 1;
+				document.getElementById("chainQ").textContent = `${chainA} × ${chainB} = ?`;
+				const em1 = currentUser === "mj" ? mjEmojis[chainA - 1] : mlEmojis[chainA - 1];
+				document.getElementById("chainHint").textContent = em1.repeat(Math.min(chainA, 5));
+				const inp = document.getElementById("chainInput");
+				inp.value = "";
+				setTimeout(() => inp.focus(), 100);
+			}
+
+			function checkChain() {
+				const val = parseInt(document.getElementById("chainInput").value);
+				if (isNaN(val)) return;
+				if (val === chainA * chainB) {
+					chainStreak++;
+					mjStreakCount++;
+					if (chainStreak > chainMax) chainMax = chainStreak;
+					addStars(1);
+					if (chainStreak % 5 === 0) addStars(3);
+					document.getElementById("chainStreak").textContent = `🔥 ${chainStreak} ta ketma-ket!`;
+					if (currentUser === "mj") {
+						speak(robloxMemes[Math.min(chainStreak - 1, robloxMemes.length - 1)], "mj");
+					} else {
+						speak(mlAudiosRu[chainStreak % mlAudiosRu.length], "ml");
+					}
+					document.getElementById("chainStatus").textContent = currentUser === "mj" ? mjAudiosEn[chainStreak % mjAudiosEn.length] : mlAudiosRu[chainStreak % mlAudiosRu.length];
+					showFeedback(chainStreak >= 5 ? "🔥" : currentUser === "mj" ? "♟️" : "🎹");
+					nextChainQ();
+				} else {
+					if (chainStreak > 0) speak(currentUser === "mj" ? `Streak broken! Best streak: ${chainMax}` : `Серия прервана! Лучший результат: ${chainMax}`, currentUser);
+					chainStreak = 0;
+					mjStreakCount = 0;
+					document.getElementById("chainStreak").textContent = "🔥 0 ta ketma-ket";
+					document.getElementById("chainStatus").textContent = "Xato! To'g'ri: " + chainA * chainB;
+					showFeedback("😅");
+					document.getElementById("chainInput").style.animation = "shake .4s";
+					setTimeout(() => (document.getElementById("chainInput").style.animation = ""), 500);
+					nextChainQ();
+				}
+			}
+
+			// ===== VISUAL LEARN (IMPROVED: B rows of A emojis) =====
+			function startVisual() {
+				visualA = Math.floor(Math.random() * 10) + 1;
+				visualB = Math.floor(Math.random() * 10) + 1;
+				renderVisual();
+				showScreen("visualScreen");
+			}
+
+			function renderVisual() {
+				const em = currentUser === "mj" ? mjEmojis[visualA - 1] : mlEmojis[visualA - 1];
+				document.getElementById("visualSub").textContent = `${visualA} × ${visualB} ni ko'r!`;
+				document.getElementById("visualMain").innerHTML = `<span style="color:${colors[visualA - 1]}">${visualA}</span> × <span style="color:${colors[visualB - 1]}">${visualB}</span>`;
+
+				// Build B rows, each with A emojis
+				const rowsDiv = document.getElementById("visualRows");
+				rowsDiv.innerHTML = "";
+				for (let r = 1; r <= visualB; r++) {
+					const row = document.createElement("div");
+					row.className = "visual-row";
+					for (let c = 0; c < visualA; c++) {
+						const span = document.createElement("span");
+						span.className = "visual-row-emoji";
+						span.textContent = em;
+						row.appendChild(span);
+					}
+					const lbl = document.createElement("span");
+					lbl.className = "visual-row-label";
+					lbl.textContent = `× ${r} = ${visualA * r}`;
+					row.appendChild(lbl);
+					rowsDiv.appendChild(row);
+				}
+				document.getElementById("visualAnswer").innerHTML = `<span style="font-size:.9rem;opacity:.7">${visualA} × ${visualB} =</span> <span style="color:${colors[visualA - 1]};font-size:2.5rem">${
+					visualA * visualB
+				}</span>`;
+				document.getElementById("visualLabel").textContent = `${visualB} ta qatorda ${visualA} ta ${em}:`;
+			}
+
+			function nextVisual() {
+				visualA = Math.floor(Math.random() * 10) + 1;
+				visualB = Math.floor(Math.random() * 10) + 1;
+				renderVisual();
+				speakVisual();
+			}
+
+			function speakVisual() {
+				speak(currentUser === "mj" ? `${visualA} times ${visualB} equals ${visualA * visualB}` : `${visualA} умножить на ${visualB} равно ${visualA * visualB}`, currentUser);
+			}
+
+			// ===== LOGIC PUZZLES =====
+			let currentLogicHint = "";
+
+			function startLogic() {
+				logicIdx = 0;
+				logicStars = 0;
+				logicList = shuffle([...logicPuzzles]).slice(0, 8);
+				document.getElementById("logicStars").textContent = 0;
+				renderLogic();
+				showScreen("logicScreen");
+			}
+
+			function renderLogic() {
+				if (logicIdx >= logicList.length) {
+					showResult("logic", logicStars, logicList.length);
+					return;
+				}
+				const p = logicList[logicIdx];
+				currentLogicHint = p.hint;
+				document.getElementById("logicCount").textContent = logicIdx + 1 + "/" + logicList.length;
+				document.getElementById("logicProgress").style.width = ((logicIdx + 1) / logicList.length) * 100 + "%";
+				document.getElementById("logicQ").textContent = p.q;
+				document.getElementById("logicHintBtn").textContent = "💡 Maslahat ko'rish (bosing)";
+				const opts = shuffle([...p.opts]),
+					lo = document.getElementById("logicOptions");
+				lo.innerHTML = "";
+				opts.forEach((o) => {
+					const b = document.createElement("button");
+					b.className = "logic-opt";
+					b.textContent = o;
+					b.onclick = () => answerLogic(b, o, p.ans);
+					lo.appendChild(b);
+				});
+			}
+
+			function showLogicHint() {
+				const btn = document.getElementById("logicHintBtn");
+				btn.textContent = "💡 Maslahat: " + currentLogicHint;
+			}
+
+			function answerLogic(btn, chosen, correct) {
+				document.querySelectorAll(".logic-opt").forEach((b) => (b.disabled = true));
+				if (chosen === correct) {
+					btn.classList.add("correct");
+					logicStars++;
+					addStars(2);
+					document.getElementById("logicStars").textContent = logicStars;
+					showFeedback(currentUser === "mj" ? "🧩" : "💡");
+					speak(currentUser === "mj" ? `Correct! ${mjAudiosEn[logicIdx % mjAudiosEn.length]}` : mlAudiosRu[logicIdx % mlAudiosRu.length], currentUser);
+					launchConfetti();
+				} else {
+					btn.classList.add("wrong");
+					document.querySelectorAll(".logic-opt").forEach((b) => {
+						if (parseInt(b.textContent) === correct) b.classList.add("correct");
+					});
+					showFeedback("😅");
+					speak(currentUser === "mj" ? `Wrong! Correct answer is ${correct}` : `Неправильно! Правильный ответ: ${correct}`, currentUser);
+				}
+				setTimeout(() => {
+					logicIdx++;
+					renderLogic();
+				}, 1400);
+			}
+
+			// ===== RESULT =====
+			function showResult(mode, stars, total) {
+				if (speedInterval) {
+					clearInterval(speedInterval);
+					speedInterval = null;
+				}
+				users[currentUser].games++;
+				const pct = stars / total;
+				let trophy, title;
+				if (pct === 1) {
+					trophy = "🥇";
+					title = "Mukammal! Beqiyos!";
+				} else if (pct >= 0.7) {
+					trophy = "🏆";
+					title = "Barakalla! Zo'r!";
+				} else {
+					trophy = "💪";
+					title = "Harakat qil! Sen buning uddasidan chiqasan!";
+				}
+				document.getElementById("trophyEmoji").textContent = trophy;
+				document.getElementById("resultTitle").textContent = title;
+				document.getElementById("resultStarsRow").textContent = pct === 1 ? "⭐⭐⭐" : pct >= 0.7 ? "⭐⭐" : "⭐";
+				document.getElementById("resultScore").textContent = `${stars} ta to'g'ri / ${total} ta | Jami: ⭐${users[currentUser].stars}`;
+				if (pct >= 0.7) {
+					launchConfetti();
+					speak(currentUser === "mj" ? `Congratulations! You scored ${stars} out of ${total}!` : `Поздравляем! Вы набрали ${stars} из ${total}!`, currentUser);
+				}
+				saveScores();
+				updateNav();
+				showScreen("resultScreen");
+			}
+
+			function replayGame() {
+				if (currentMode === "quiz") startQuiz();
+				else if (currentMode === "fill") startFill();
+				else if (currentMode === "match") startMatch();
+				else if (currentMode === "speed") startSpeed();
+				else if (currentMode === "memory") startMemory();
+				else if (currentMode === "chain") startChain();
+				else if (currentMode === "visual") startVisual();
+				else if (currentMode === "logic") startLogic();
+				else goHome();
+			}
+
+			// ===== AUDIO ENGINE =====
+			// MJ: English speech + Roblox TTS memes
+			// ML: Russian speech + Beautiful Soul audio
+
+			function speak(txt, user) {
+				if (!window.speechSynthesis) return;
+				const u = new SpeechSynthesisUtterance(txt);
+				if (user === "mj") {
+					u.lang = "en-US";
+					u.rate = 0.95;
+					u.pitch = 0.9;
+				} else {
+					u.lang = "ru-RU";
+					u.rate = 0.9;
+					u.pitch = 1.1;
+				}
+				try {
+					speechSynthesis.cancel();
+					speechSynthesis.speak(u);
+				} catch (e) {}
+			}
+
+			function stopBgAudio() {
+				if (bgAudio) {
+					try {
+						bgAudio.pause();
+						bgAudio.currentTime = 0;
+					} catch (e) {}
+					bgAudio = null;
+				}
+			}
+
+			// Jesse McCartney - Beautiful Soul embed (YouTube)
+			let jessieWindow = null;
+
+			function playThemeAudio() {
+				if (currentUser === "mj") {
+					// Roblox brainrot TTS
+					const msgs = [
+						"Welcome to Roblox multiplication world! Let's go! Sigma rizz!",
+						"Skibidi! Time to grind those multiplication tables! No cap!",
+						"Ohio mode activated! Let's get those W answers! Based behavior!",
+					];
+					speak(msgs[Math.floor(Math.random() * msgs.length)], "mj");
+				} else {
+					// Jesse McCartney Beautiful Soul — open YouTube in small popup
+					if (jessieWindow && !jessieWindow.closed) {
+						jessieWindow.focus();
+						return;
+					}
+					jessieWindow = window.open("https://www.youtube.com/watch?v=bZZOBn3RgIo", "JessieMcCartney", "width=560,height=315,top=100,left=100");
+					if (!jessieWindow || jessieWindow.closed) {
+						// Popup blocked fallback - Russian speech
+						speak("Сейчас зазвучит Beautiful Soul Джесси Маккартни! Учись математике с музыкой!", "ml");
+					} else {
+						speak("Джесси МакКартни! Beautiful Soul включён!", "ml");
+					}
+				}
+			}
+
+			// ===== STARS + FEEDBACK =====
+			function addStars(n) {
+				users[currentUser].stars += n;
+				updateNav();
+				saveScores();
+			}
+			function showFeedback(emoji) {
+				const el = document.getElementById("feedback");
+				el.textContent = emoji;
+				el.className = "feedback show";
+				setTimeout(() => (el.className = "feedback hide"), 700);
+				setTimeout(() => (el.className = "feedback"), 1000);
+			}
+
+			// ===== CONFETTI =====
+			function launchConfetti() {
+				const fc = document.getElementById("fireworks");
+				fc.innerHTML = "";
+				const cols = currentUser === "mj" ? ["#00d4ff", "#ffd700", "#7c3aed", "#2ed573", "#ff4757"] : ["#ff69b4", "#ffd700", "#ff1493", "#ff69b4", "#c39bd3"];
+				for (let i = 0; i < 80; i++) {
+					const d = document.createElement("div");
+					d.className = "confetti-piece";
+					const sz = Math.random() * 10 + 5;
+					d.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random() * 100}%;background:${cols[Math.floor(Math.random() * cols.length)]};border-radius:${
+						Math.random() > 0.5 ? "50%" : "3px"
+					};animation-duration:${1.5 + Math.random() * 2}s;animation-delay:${Math.random() * 0.8}s`;
+					fc.appendChild(d);
+				}
+				setTimeout(() => (fc.innerHTML = ""), 4000);
+			}
+
+			// ===== HELPERS =====
+			function shuffle(a) {
+				for (let i = a.length - 1; i > 0; i--) {
+					const j = Math.floor(Math.random() * (i + 1));
+					[a[i], a[j]] = [a[j], a[i]];
+				}
+				return a;
+			}
+			function genOptions(correct, n) {
+				const opts = new Set([correct]);
+				let tries = 0;
+				while (opts.size < n && tries < 50) {
+					tries++;
+					const d = Math.floor(Math.random() * 4) - 2 || 1,
+						v = correct + d * (Math.floor(Math.random() * 5) + 1);
+					if (v > 0 && v <= 200) opts.add(v);
+				}
+				return shuffle([...opts]);
+			}
+		</script>
+	</body>
+</html>
